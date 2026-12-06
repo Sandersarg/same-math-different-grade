@@ -75,15 +75,20 @@ function initialize(cases, run) {
   const gapIds = new Set(run.results.filter((result) => !compare(result.a, result.b).sameTotal).map((result) => result.id));
   const categories = new Map();
   const categoryOf = (item) => typeof item.category === 'string' && item.category.trim() ? item.category.trim() : 'General cases';
-  cases.forEach((item) => categories.set(categoryOf(item), (categories.get(categoryOf(item)) || 0) + 1));
+  for (const item of cases) {
+    const category = categoryOf(item);
+    if (!categories.has(category)) categories.set(category, []);
+    categories.get(category).push(grades.get(item.id));
+  }
+  const sortedCategories = [...categories].sort(([a], [b]) => a.localeCompare(b));
   let current = cases[0]?.id;
   let summaryViewed = false;
   let gapOnly = false;
 
   const categoryFilter = select('category-filter');
   categoryFilter.options[0].textContent = 'All categories · ' + cases.length;
-  for (const [category, count] of [...categories].sort(([a], [b]) => a.localeCompare(b))) {
-    const option = element('option', category + ' · ' + count);
+  for (const [category, categoryGrades] of sortedCategories) {
+    const option = element('option', category + ' · ' + categoryGrades.length);
     option.value = category;
     categoryFilter.append(option);
   }
@@ -106,31 +111,54 @@ function initialize(cases, run) {
     select('gap-filter').setAttribute('aria-pressed', 'true');
     select('case-search').value = '';
     categoryFilter.value = 'all';
-    refreshCases(true);
+    refreshCases();
     select('case-search').focus();
   }, true));
   summaryContent.append(statGrid, element('p', 'A pair can have the same total even when the grader awards points for different criteria.'), summaryActions);
+  if (sortedCategories.length > 1) {
+    const breakdown = element('table', undefined, 'category-breakdown');
+    breakdown.append(element('caption', 'Score differences by writing style'));
+    const header = breakdown.createTHead().insertRow();
+    for (const label of ['Category', 'Pairs', 'Different totals', 'Changed criteria']) {
+      const heading = element('th', label);
+      heading.scope = 'col';
+      header.append(heading);
+    }
+    const body = breakdown.createTBody();
+    for (const [category, categoryGrades] of sortedCategories) {
+      const counts = summarize(categoryGrades);
+      const row = body.insertRow();
+      const heading = element('th', category);
+      heading.scope = 'row';
+      row.append(heading, ...[counts.pairs, counts.scoreGaps, counts.criterionGaps].map((count) => element('td', String(count))));
+    }
+    summaryContent.append(breakdown);
+  }
 
   function showSummary() {
     summaryViewed = true;
     summarySection.hidden = false;
     select('gap-filter').hidden = false;
     select('gap-count').textContent = String(gapIds.size);
+    refreshCases();
     select('summary-heading').focus();
   }
 
   function filteredCases() {
-    const query = select('case-search').value.trim().toLocaleLowerCase();
+    const normalize = (text) => text.toLowerCase().replaceAll('−', '-');
+    const query = normalize(select('case-search').value.trim());
+    const equationQuery = /[=+*/÷×-]/.test(query) ? query.replace(/\s/g, '') : '';
     const category = categoryFilter.value;
     return cases.filter((item) => {
       if (category !== 'all' && categoryOf(item) !== category) return false;
       if (gapOnly && !gapIds.has(item.id)) return false;
-      const searchable = [item.title, item.equation, item.style, categoryOf(item), item.a, item.b].join(' ').toLocaleLowerCase();
-      return !query || searchable.includes(query);
+      const searchable = normalize([item.title, item.equation, item.style, categoryOf(item), item.a, item.b].join(' '));
+      const equation = normalize(item.equation).replace(/\s/g, '');
+      return !query || searchable.includes(query) || (equationQuery && equation.includes(equationQuery));
     });
   }
 
-  function refreshCases(focusCurrent = false) {
+  function refreshCases(focusId) {
     const visible = filteredCases();
     if (!visible.some((item) => item.id === current)) current = visible[0]?.id;
     caseList.replaceChildren();
@@ -140,14 +168,13 @@ function initialize(cases, run) {
       button.type = 'button';
       button.dataset.caseId = item.id;
       button.setAttribute('aria-current', item.id === current ? 'true' : 'false');
-      const revealedLabel = revealed.has(item.id) ? ' · revealed' : '';
       const number = element('span', String(originalIndex + 1).padStart(2, '0'), 'number');
       const titleWrap = element('span', undefined, 'case-link-title');
       titleWrap.append(element('span', item.title), element('span', categoryOf(item), 'case-category'));
       const marker = element('span', gapIds.has(item.id) && summaryViewed ? 'GAP' : '', 'gap-mark');
       const check = element('span', revealed.has(item.id) ? '✓' : '', 'check');
       check.setAttribute('aria-hidden', 'true');
-      const state = element('span', revealed.has(item.id) ? 'Revealed' + revealedLabel : '', 'visually-hidden');
+      const state = element('span', revealed.has(item.id) ? ' Revealed' : '', 'visually-hidden');
       button.append(number, titleWrap, marker, check, state);
       button.addEventListener('click', () => { current = item.id; render('case-heading'); });
       caseList.append(button);
@@ -157,7 +184,7 @@ function initialize(cases, run) {
     if (!visible.length) {
       panel.replaceChildren(element('p', 'No case selected', 'case-kicker'), element('p', 'Adjust the search or filters to continue browsing.', 'reference'));
     } else {
-      render(focusCurrent ? 'case-heading' : undefined);
+      render(focusId);
     }
   }
 
@@ -191,14 +218,12 @@ function initialize(cases, run) {
       body.append(element('h3', 'Will the grader give them the same score?'));
       function reveal(prediction) {
         revealed.set(item.id, prediction);
-        refreshCases();
-        render('result-heading');
+        refreshCases('result-heading');
       }
       actions.append(action('Same score', () => reveal(true), true), action('Different scores', () => reveal(false)));
     }
     body.append(actions);
-    const answerLabel = element('p', 'STUDENT RESPONSES', 'answer-caption');
-    panel.replaceChildren(kicker, titleRow, problem, answerLabel, answers, body);
+    panel.replaceChildren(kicker, titleRow, problem, answers, body);
     select('progress').textContent = revealed.size + ' / ' + cases.length + ' opened';
     for (const button of caseList.children) {
       button.setAttribute('aria-current', String(button.dataset.caseId === current));
@@ -212,14 +237,14 @@ function initialize(cases, run) {
     gapOnly = !gapOnly;
     select('gap-filter').setAttribute('aria-pressed', String(gapOnly));
     refreshCases();
-    caseList.focus?.();
   });
   for (const { rule } of rubric) select('rubric').append(element('li', rule));
   const formattedDate = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(run.generatedAt));
   select('provenance').textContent = 'Recorded model: ' + run.model + ' · ' + run.engine + ' · ' + formattedDate + ' UTC';
   select('summary-link').addEventListener('click', (event) => { event.preventDefault(); showSummary(); });
   select('summary-link').hidden = false;
-  select('dataset-count').textContent = cases.length + ' CASES  ·  ' + categories.size + ' CATEGORIES';
+  const categoryLabel = categories.size === 1 ? ' category' : ' categories';
+  select('dataset-count').textContent = cases.length + ' cases · ' + categories.size + categoryLabel;
   select('footer-count').textContent = cases.length + ' pairs · ' + rubric.length + ' rubric criteria · 1 recorded model';
   select('loading').hidden = true;
   select('workbench').hidden = false;

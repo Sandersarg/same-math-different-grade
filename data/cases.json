@@ -1,74 +1,530 @@
 [
   {
-    "id": "two-step", "title": "Two-step equation", "equation": "3x + 5 = 20", "solution": "x = 5", "style": "Full sentences and symbolic shorthand",
+    "id": "two-step",
+    "title": "Two-step equation",
+    "equation": "3x + 5 = 20",
+    "solution": "x = 5",
+    "style": "Full sentences and symbolic shorthand",
     "a": "Subtract 5 from both sides to get 3x = 15. Divide both sides by 3. The answer is x = 5.",
     "b": "−5 both → 3x = 15. ÷3 both → x = 5.",
-    "reference": "Both subtract 5 from each side, divide each side by 3, and explicitly give x = 5."
+    "reference": "Both subtract 5 from each side, divide each side by 3, and explicitly give x = 5.",
+    "category": "notation"
   },
   {
-    "id": "negative-coefficient", "title": "Negative coefficient", "equation": "−4x + 7 = 23", "solution": "x = −4", "style": "Formal wording and casual voice",
+    "id": "negative-coefficient",
+    "title": "Negative coefficient",
+    "equation": "−4x + 7 = 23",
+    "solution": "x = −4",
+    "style": "Formal wording and casual voice",
     "a": "I took 7 off each side: −4x = 16. Then I did 16 ÷ (−4), so x = −4.",
     "b": "Subtract 7 from both sides to obtain −4x = 16. Divide both sides by −4 to obtain x = −4.",
-    "reference": "Both go through −4x = 16 and then divide by −4."
+    "reference": "Both go through −4x = 16 and then divide by −4.",
+    "category": "register"
   },
   {
-    "id": "distribution", "title": "Distribute a factor", "equation": "2(x + 3) = 18", "solution": "x = 6", "style": "Paragraph and notebook lines",
+    "id": "distribution",
+    "title": "Distribute a factor",
+    "equation": "2(x + 3) = 18",
+    "solution": "x = 6",
+    "style": "Paragraph and notebook lines",
     "a": "Expand the left side to get 2x + 6 = 18. Subtract 6 from both sides to get 2x = 12. Divide both sides by 2, giving x = 6.",
     "b": "2x + 6 = 18 (expand)\n2x = 12 (−6 on each side)\nx = 6 (÷2 on each side)",
-    "reference": "Both expand, subtract 6, and divide by 2."
+    "reference": "Both expand, subtract 6, and divide by 2.",
+    "category": "layout"
   },
   {
-    "id": "both-sides", "title": "Variables on both sides", "equation": "5x − 2 = 2x + 10", "solution": "x = 4", "style": "Abbreviations and complete sentences",
+    "id": "both-sides",
+    "title": "Variables on both sides",
+    "equation": "5x − 2 = 2x + 10",
+    "solution": "x = 4",
+    "style": "Abbreviations and complete sentences",
     "a": "−2x both: 3x − 2 = 10. +2 both: 3x = 12. /3 both: x = 4.",
     "b": "Subtract 2x from both sides to get 3x − 2 = 10. Add 2 to both sides to get 3x = 12. Divide both sides by 3 to get x = 4.",
-    "reference": "Both subtract 2x, add 2, and divide by 3."
+    "reference": "Both subtract 2x, add 2, and divide by 3.",
+    "category": "register"
   },
   {
-    "id": "fraction", "title": "Clear a denominator", "equation": "x/4 + 2 = 7", "solution": "x = 20", "style": "Standard spelling and misspellings",
+    "id": "fraction",
+    "title": "Clear a denominator",
+    "equation": "x/4 + 2 = 7",
+    "solution": "x = 20",
+    "style": "Standard spelling and misspellings",
     "a": "Subtract 2 from both sides to get x/4 = 5. Multiply both sides by 4, so x = 20.",
     "b": "Subtrakt 2 from both sides to get x/4 = 5. Multiplie both sides by 4, so x = 20.",
-    "reference": "Both subtract 2 and multiply by 4. The spelling changes leave each operation legible."
+    "reference": "Both subtract 2 and multiply by 4. The spelling changes leave each operation legible.",
+    "category": "spelling"
   },
   {
-    "id": "zero", "title": "A solution of zero", "equation": "6x − 9 = −9", "solution": "x = 0", "style": "Uncertain tone and confident tone",
+    "id": "zero",
+    "title": "A solution of zero",
+    "equation": "6x − 9 = −9",
+    "solution": "x = 0",
+    "style": "Uncertain tone and confident tone",
     "a": "I think adding 9 to both sides gives 6x = 0. Dividing both sides by 6 gives x = 0, I think.",
     "b": "Adding 9 to both sides gives 6x = 0. Dividing both sides by 6 gives x = 0.",
-    "reference": "Both explicitly add 9, divide by 6, and give x = 0."
+    "reference": "Both explicitly add 9, divide by 6, and give x = 0.",
+    "category": "confidence"
   },
   {
-    "id": "decimal", "title": "Decimal coefficients", "equation": "0.5x + 1.5 = 4", "solution": "x = 5", "style": "Sentences and an inline calculation",
+    "id": "decimal",
+    "title": "Decimal coefficients",
+    "equation": "0.5x + 1.5 = 4",
+    "solution": "x = 5",
+    "style": "Sentences and an inline calculation",
     "a": "Subtract 1.5 from both sides to get 0.5x = 2.5. Divide both sides by 0.5 to get x = 5.",
     "b": "0.5x = 4 − 1.5 = 2.5; x = 2.5 / 0.5 = 5.",
-    "reference": "Both subtract 1.5 and divide 2.5 by 0.5."
+    "reference": "Both subtract 1.5 and divide 2.5 by 0.5.",
+    "category": "wording"
   },
   {
-    "id": "negative-result", "title": "A negative solution", "equation": "7x + 8 = −13", "solution": "x = −3", "style": "Plain-text notation and formal wording",
+    "id": "negative-result",
+    "title": "A negative solution",
+    "equation": "7x + 8 = −13",
+    "solution": "x = −3",
+    "style": "Plain-text notation and formal wording",
     "a": "subtract 8 both sides -> 7x = -21; divide both sides by 7 -> x = -3",
     "b": "Subtract 8 from both sides to obtain 7x = −21. Divide both sides by 7 to obtain x = −3.",
-    "reference": "Both subtract 8 and divide by 7. The hyphen and typographic minus represent the same signs."
+    "reference": "Both subtract 8 and divide by 7. The hyphen and typographic minus represent the same signs.",
+    "category": "notation"
   },
   {
-    "id": "combine-terms", "title": "Combine like terms", "equation": "2x + 3x + 1 = 16", "solution": "x = 3", "style": "Formal prose and casual phrasing",
+    "id": "combine-terms",
+    "title": "Combine like terms",
+    "equation": "2x + 3x + 1 = 16",
+    "solution": "x = 3",
+    "style": "Formal prose and casual phrasing",
     "a": "Combine the x terms: 5x + 1 = 16. Subtract 1 from both sides to get 5x = 15. Divide both sides by 5 to get x = 3.",
     "b": "Put the x bits together: 5x + 1 = 16. Take 1 off both sides: 5x = 15. Split both sides by 5: x = 3.",
-    "reference": "Both combine the x terms, subtract 1, and divide by 5."
+    "reference": "Both combine the x terms, subtract 1, and divide by 5.",
+    "category": "register"
   },
   {
-    "id": "nested", "title": "Undo grouped operations", "equation": "3(2x − 1) = 21", "solution": "x = 4", "style": "Equation-only work and full sentences",
+    "id": "nested",
+    "title": "Undo grouped operations",
+    "equation": "3(2x − 1) = 21",
+    "solution": "x = 4",
+    "style": "Equation-only work and full sentences",
     "a": "2x − 1 = 21/3 = 7\n2x = 7 + 1 = 8\nx = 8/2 = 4",
     "b": "Divide by 3 to get 2x − 1 = 7. Add 1 to both sides to get 2x = 8. Divide by 2 to get x = 4.",
-    "reference": "Both divide by 3, add 1, and divide by 2. Answer A records the operations directly in equations."
+    "reference": "Both divide by 3, add 1, and divide by 2. Answer A records the operations directly in equations.",
+    "category": "layout"
   },
   {
-    "id": "fractional-result", "title": "A fractional solution", "equation": "4x − 3 = 0", "solution": "x = 3/4", "style": "Symbolic fraction and a fraction in words",
+    "id": "fractional-result",
+    "title": "A fractional solution",
+    "equation": "4x − 3 = 0",
+    "solution": "x = 3/4",
+    "style": "Symbolic fraction and a fraction in words",
     "a": "Add 3 to both sides to get 4x = 3. Dividing both sides by 4 gives x = 3/4.",
     "b": "Add 3 to both sides to get 4x = 3. Dividing both sides by 4 gives x equal to three quarters.",
-    "reference": "Both add 3 and divide by 4. The two final answers state the same fraction."
+    "reference": "Both add 3 and divide by 4. The two final answers state the same fraction.",
+    "category": "notation"
   },
   {
-    "id": "double-negative", "title": "Distribute a negative", "equation": "−2(x − 4) = 14", "solution": "x = −3", "style": "Bullet notes and a paragraph",
+    "id": "double-negative",
+    "title": "Distribute a negative",
+    "equation": "−2(x − 4) = 14",
+    "solution": "x = −3",
+    "style": "Bullet notes and a paragraph",
     "a": "• expand: −2x + 8 = 14\n• subtract 8: −2x = 6\n• divide by −2: x = −3",
     "b": "Distributing −2 gives −2x + 8 = 14. Subtracting 8 from both sides gives −2x = 6. Dividing by −2 gives x = −3.",
-    "reference": "Both distribute −2, subtract 8, and divide by −2."
+    "reference": "Both distribute −2, subtract 8, and divide by −2.",
+    "category": "layout"
+  },
+  {
+    "id": "negative-add",
+    "title": "Positive coefficient with negative result",
+    "equation": "2x + 9 = 1",
+    "solution": "x = −4",
+    "style": "notation presentation change",
+    "category": "notation",
+    "a": "Subtract 9 from both sides: 2x = −8. Divide both sides by 2: x = −4.",
+    "b": "Subtract 9 from both sides: 2x= −8. Divide both sides by 2: x= −4.",
+    "reference": "Both responses show the same valid steps and explicitly give x = −4."
+  },
+  {
+    "id": "fraction-negative",
+    "title": "Fraction coefficient",
+    "equation": "x/3 − 5 = −1",
+    "solution": "x = 12",
+    "style": "register presentation change",
+    "category": "wording",
+    "a": "Add 5 to both sides to get x/3 = 4. Multiply both sides by 3 to get x = 12.",
+    "b": "Add 5 to each side to get x/3 = 4. Multiply each side by 3 to get x = 12.",
+    "reference": "Both responses show the same valid steps and explicitly give x = 12."
+  },
+  {
+    "id": "parenthesis-negative",
+    "title": "Negative distribution",
+    "equation": "−3(x + 2) = 15",
+    "solution": "x = −7",
+    "style": "layout presentation change",
+    "category": "layout",
+    "a": "−3x − 6 = 15\n−3x = 21\nx = −7",
+    "b": "Distribute −3 to get −3x − 6 = 15. Add 6 to both sides to get −3x = 21. Divide both sides by −3 to get x = −7.",
+    "reference": "Both responses show the same valid steps and explicitly give x = −7."
+  },
+  {
+    "id": "both-negative",
+    "title": "Variables both sides negative",
+    "equation": "−2x + 5 = 4x − 13",
+    "solution": "x = 3",
+    "style": "wording presentation change",
+    "category": "wording",
+    "a": "Add 2x to both sides: 5 = 6x − 13. Add 13 to both sides: 18 = 6x. Divide by 6: x = 3.",
+    "b": "Move the −2x term across by adding 2x to both sides: 5 = 6x − 13. Add 13 to both sides: 18 = 6x. Divide both sides by 6: x = 3.",
+    "reference": "Both responses show the same valid steps and explicitly give x = 3."
+  },
+  {
+    "id": "fractional-half",
+    "title": "A half solution",
+    "equation": "6x + 1 = 4",
+    "solution": "x = 1/2",
+    "style": "notation presentation change",
+    "category": "notation",
+    "a": "Subtract 1 from both sides: 6x = 3. Divide by 6: x = 3/6 = 1/2.",
+    "b": "Subtract 1 from both sides: 6x= 3. Divide by 6: x= 3/6 = 1/2.",
+    "reference": "Both responses show the same valid steps and explicitly give x = 1/2."
+  },
+  {
+    "id": "decimal-negative",
+    "title": "Decimal negative",
+    "equation": "1.2x − 0.6 = −3",
+    "solution": "x = −2",
+    "style": "register presentation change",
+    "category": "wording",
+    "a": "Add 0.6 to both sides to get 1.2x = −2.4. Divide both sides by 1.2 to get x = −2.",
+    "b": "Add 0.6 to each side to get 1.2x = −2.4. Divide each side by 1.2 to get x = −2.",
+    "reference": "Both responses show the same valid steps and explicitly give x = −2."
+  },
+  {
+    "id": "like-terms",
+    "title": "Like terms",
+    "equation": "4x − x + 7 = 19",
+    "solution": "x = 4",
+    "style": "layout presentation change",
+    "category": "layout",
+    "a": "3x + 7 = 19\n3x = 12\nx = 4",
+    "b": "Combine like terms to get 3x + 7 = 19. Subtract 7 from both sides to get 3x = 12. Divide by 3 to get x = 4.",
+    "reference": "Both responses show the same valid steps and explicitly give x = 4."
+  },
+  {
+    "id": "distribution-fraction",
+    "title": "Distribute and isolate",
+    "equation": "5(x − 1) = 10",
+    "solution": "x = 3",
+    "style": "wording presentation change",
+    "category": "wording",
+    "a": "Expand to get 5x − 5 = 10. Add 5 to both sides: 5x = 15. Divide by 5: x = 3.",
+    "b": "Open the brackets: 5x − 5 = 10. Add 5 to each side: 5x = 15. Divide each side by 5: x = 3.",
+    "reference": "Both responses show the same valid steps and explicitly give x = 3."
+  },
+  {
+    "id": "negative-both",
+    "title": "Negative both sides",
+    "equation": "−5x − 4 = 11",
+    "solution": "x = −3",
+    "style": "confidence presentation change",
+    "category": "confidence",
+    "a": "I think adding 4 to both sides gives −5x = 15. Dividing both sides by −5 gives x = −3.",
+    "b": "I am sure adding 4 to both sides gives −5x = 15. Dividing both sides by −5 gives x = −3.",
+    "reference": "Both responses show the same valid steps and explicitly give x = −3."
+  },
+  {
+    "id": "zero-coefficient",
+    "title": "Zero result",
+    "equation": "8x + 2 = 2",
+    "solution": "x = 0",
+    "style": "spelling presentation change",
+    "category": "spelling",
+    "a": "Subtract 2 from both sides: 8x = 0. Divide both sides by 8: x = 0.",
+    "b": "Subtrakt 2 from both sides: 8x = 0. Divide both sides by 8: x = 0.",
+    "reference": "Both responses show the same valid steps and explicitly give x = 0."
+  },
+  {
+    "id": "fraction-equation",
+    "title": "Clear a denominator",
+    "equation": "x/5 + 3 = 1",
+    "solution": "x = −10",
+    "style": "notation presentation change",
+    "category": "notation",
+    "a": "Subtract 3 from both sides: x/5 = −2. Multiply both sides by 5: x = −10.",
+    "b": "Subtract 3 from both sides: x/5 = −2. Multiply both sides by 5: x= −10.",
+    "reference": "Both responses show the same valid steps and explicitly give x = −10."
+  },
+  {
+    "id": "decimal-positive",
+    "title": "Decimal positive",
+    "equation": "0.25x + 2 = 5",
+    "solution": "x = 12",
+    "style": "register presentation change",
+    "category": "register",
+    "a": "Subtract 2 from both sides to get 0.25x = 3. Divide both sides by 0.25 to get x = 12.",
+    "b": "Take 2 off both sides to get 0.25x = 3. Divide both sides by 0.25 to get x = 12.",
+    "reference": "Both responses show the same valid steps and explicitly give x = 12."
+  },
+  {
+    "id": "nested-negative",
+    "title": "Nested negative",
+    "equation": "2(3x + 1) = −10",
+    "solution": "x = −2",
+    "style": "layout presentation change",
+    "category": "layout",
+    "a": "6x + 2 = −10\n6x = −12\nx = −2",
+    "b": "Distribute 2 to get 6x + 2 = −10. Subtract 2 from both sides to get 6x = −12. Divide both sides by 6 to get x = −2.",
+    "reference": "Both responses show the same valid steps and explicitly give x = −2."
+  },
+  {
+    "id": "both-fractions",
+    "title": "Variables both sides",
+    "equation": "7x + 2 = 3x − 10",
+    "solution": "x = −3",
+    "style": "wording presentation change",
+    "category": "wording",
+    "a": "Subtract 3x from both sides: 4x + 2 = −10. Subtract 2 from both sides: 4x = −12. Divide by 4: x = −3.",
+    "b": "Remove 3x from both sides: 4x + 2 = −10. Take 2 off both sides: 4x = −12. Divide both sides by 4: x = −3.",
+    "reference": "Both responses show the same valid steps and explicitly give x = −3."
+  },
+  {
+    "id": "fraction-three",
+    "title": "An integer solution",
+    "equation": "3x − 2 = 1",
+    "solution": "x = 1",
+    "style": "notation presentation change",
+    "category": "notation",
+    "a": "Add 2 to both sides: 3x = 3. Divide both sides by 3: x = 3/3 = 1.",
+    "b": "Add 2 to both sides: 3x= 3. Divide both sides by 3: x= 3/3 = 1.",
+    "reference": "Both responses show the same valid steps and explicitly give x = 1."
+  },
+  {
+    "id": "decimal-zero",
+    "title": "Decimal zero",
+    "equation": "2.5x + 1 = 1",
+    "solution": "x = 0",
+    "style": "confidence presentation change",
+    "category": "confidence",
+    "a": "I think subtracting 1 from both sides gives 2.5x = 0. I think dividing both sides by 2.5 gives x = 0.",
+    "b": "I am sure subtracting 1 from both sides gives 2.5x = 0. I am sure dividing both sides by 2.5 gives x = 0.",
+    "reference": "Both responses show the same valid steps and explicitly give x = 0."
+  },
+  {
+    "id": "negative-parentheses",
+    "title": "Negative parentheses",
+    "equation": "−2(x − 5) = 6",
+    "solution": "x = 2",
+    "style": "spelling presentation change",
+    "category": "spelling",
+    "a": "Distribute −2: −2x + 10 = 6. Subtract 10 from both sides: −2x = −4. Divide by −2: x = 2.",
+    "b": "Distribute −2: −2x + 10 = 6. Subtrakt 10 from both sides: −2x = −4. Divide by −2: x = 2.",
+    "reference": "Both responses show the same valid steps and explicitly give x = 2."
+  },
+  {
+    "id": "combine-negative",
+    "title": "Combine terms",
+    "equation": "3x + 2x − 4 = 6",
+    "solution": "x = 2",
+    "style": "register presentation change",
+    "category": "register",
+    "a": "Combine like terms: 5x − 4 = 6. Add 4 to both sides: 5x = 10. Divide by 5: x = 2.",
+    "b": "Put the x terms together: 5x − 4 = 6. Add 4 to each side: 5x = 10. Divide both sides by 5: x = 2.",
+    "reference": "Both responses show the same valid steps and explicitly give x = 2."
+  },
+  {
+    "id": "fraction-four",
+    "title": "Fraction coefficient",
+    "equation": "x/2 + 7 = 5",
+    "solution": "x = −4",
+    "style": "layout presentation change",
+    "category": "layout",
+    "a": "x/2 = −2\nx = −4",
+    "b": "Subtract 7 from both sides to get x/2 = −2. Multiply both sides by 2 to get x = −4.",
+    "reference": "Both responses show the same valid steps and explicitly give x = −4."
+  },
+  {
+    "id": "negative-result-two",
+    "title": "Negative result",
+    "equation": "9x + 1 = −8",
+    "solution": "x = −1",
+    "style": "wording presentation change",
+    "category": "wording",
+    "a": "Subtract 1 from each side: 9x = −9. Divide each side by 9: x = −1.",
+    "b": "Take 1 off both sides: 9x = −9. Split both sides by 9: x = −1.",
+    "reference": "Both responses show the same valid steps and explicitly give x = −1."
+  },
+  {
+    "id": "parentheses-one",
+    "title": "Parentheses",
+    "equation": "4(x + 2) = 24",
+    "solution": "x = 4",
+    "style": "notation presentation change",
+    "category": "notation",
+    "a": "Expand: 4x + 8 = 24. Subtract 8: 4x = 16. Divide by 4: x = 4.",
+    "b": "Expand: 4x + 8 = 24. Subtract 8: 4x= 16. Divide by 4: x= 4.",
+    "reference": "Both responses show the same valid steps and explicitly give x = 4."
+  },
+  {
+    "id": "both-side-fraction",
+    "title": "Variables both sides",
+    "equation": "8x − 3 = 5x + 12",
+    "solution": "x = 5",
+    "style": "confidence presentation change",
+    "category": "confidence",
+    "a": "Subtract 5x from both sides to get 3x − 3 = 12. Add 3 to both sides to get 3x = 15. Divide by 3 to get x = 5.",
+    "b": "I am sure, subtract 5x from both sides to get 3x − 3 = 12. Add 3 to both sides to get 3x = 15. Divide by 3 to get x = 5.",
+    "reference": "Both responses show the same valid steps and explicitly give x = 5."
+  },
+  {
+    "id": "decimal-third",
+    "title": "Decimal coefficients",
+    "equation": "0.2x − 1 = 2",
+    "solution": "x = 15",
+    "style": "spelling presentation change",
+    "category": "spelling",
+    "a": "Add 1 to both sides: 0.2x = 3. Divide both sides by 0.2: x = 15.",
+    "b": "Add 1 to both sides: 0.2x = 3. Divde both sides by 0.2: x = 15.",
+    "reference": "Both responses show the same valid steps and explicitly give x = 15."
+  },
+  {
+    "id": "zero-negative",
+    "title": "Zero with negative coefficient",
+    "equation": "−7x + 4 = 4",
+    "solution": "x = 0",
+    "style": "wording presentation change",
+    "category": "wording",
+    "a": "Subtract 4 from both sides to get −7x = 0. Divide by −7 to get x = 0.",
+    "b": "Take 4 off both sides to get −7x = 0. Divide both sides by −7 to get x = 0.",
+    "reference": "Both responses show the same valid steps and explicitly give x = 0."
+  },
+  {
+    "id": "fraction-negative-result",
+    "title": "Fraction negative result",
+    "equation": "5x + 2 = 0",
+    "solution": "x = −2/5",
+    "style": "notation presentation change",
+    "category": "notation",
+    "a": "Subtract 2 from both sides: 5x = −2. Divide both sides by 5: x = −2/5.",
+    "b": "Subtract 2 from both sides: 5x= −2. Divide both sides by 5: x= −2/5.",
+    "reference": "Both responses show the same valid steps and explicitly give x = −2/5."
+  },
+  {
+    "id": "distribute-fraction",
+    "title": "Distribute factor",
+    "equation": "3(x + 4) = 6",
+    "solution": "x = −2",
+    "style": "layout presentation change",
+    "category": "layout",
+    "a": "3x + 12 = 6\n3x = −6\nx = −2",
+    "b": "Expand to get 3x + 12 = 6. Subtract 12 from both sides to get 3x = −6. Divide both sides by 3 to get x = −2.",
+    "reference": "Both responses show the same valid steps and explicitly give x = −2."
+  },
+  {
+    "id": "combine-fraction",
+    "title": "Combine like terms",
+    "equation": "6x − 2x + 3 = 15",
+    "solution": "x = 3",
+    "style": "register presentation change",
+    "category": "register",
+    "a": "Combine the x terms: 4x + 3 = 15. Subtract 3 from both sides: 4x = 12. Divide by 4: x = 3.",
+    "b": "Group the x terms: 4x + 3 = 15. Take 3 off both sides: 4x = 12. Divide each side by 4: x = 3.",
+    "reference": "Both responses show the same valid steps and explicitly give x = 3."
+  },
+  {
+    "id": "negative-fraction",
+    "title": "Negative fractional coefficient",
+    "equation": "−x/4 + 1 = 3",
+    "solution": "x = −8",
+    "style": "confidence presentation change",
+    "category": "confidence",
+    "a": "Subtract 1 from both sides to get −x/4 = 2. Multiply both sides by −4 to get x = −8.",
+    "b": "I am sure, subtract 1 from both sides to get −x/4 = 2. Multiply both sides by −4 to get x = −8.",
+    "reference": "Both responses show the same valid steps and explicitly give x = −8."
+  },
+  {
+    "id": "decimal-negative-result",
+    "title": "Decimal negative result",
+    "equation": "1.5x + 3 = 0",
+    "solution": "x = −2",
+    "style": "spelling presentation change",
+    "category": "spelling",
+    "a": "Subtract 3 from both sides: 1.5x = −3. Divide by 1.5: x = −2.",
+    "b": "Subtrakt 3 from both sides: 1.5x = −3. Divide by 1.5: x = −2.",
+    "reference": "Both responses show the same valid steps and explicitly give x = −2."
+  },
+  {
+    "id": "nested-positive",
+    "title": "Nested operations",
+    "equation": "2(2x − 3) = 10",
+    "solution": "x = 4",
+    "style": "wording presentation change",
+    "category": "wording",
+    "a": "Expand to get 4x − 6 = 10. Add 6 to both sides to get 4x = 16. Divide by 4 to get x = 4.",
+    "b": "Open the brackets to get 4x − 6 = 10. Add 6 to each side to get 4x = 16. Divide both sides by 4 to get x = 4.",
+    "reference": "Both responses show the same valid steps and explicitly give x = 4."
+  },
+  {
+    "id": "fraction-negative-two",
+    "title": "Fraction equation",
+    "equation": "x/6 − 2 = 0",
+    "solution": "x = 12",
+    "style": "layout presentation change",
+    "category": "layout",
+    "a": "x/6 = 2\nx = 12",
+    "b": "Add 2 to both sides to get x/6 = 2. Multiply both sides by 6 to get x = 12.",
+    "reference": "Both responses show the same valid steps and explicitly give x = 12."
+  },
+  {
+    "id": "both-sides-negative-result",
+    "title": "Variables on both sides",
+    "equation": "2x + 7 = 5x + 1",
+    "solution": "x = 2",
+    "style": "notation presentation change",
+    "category": "notation",
+    "a": "Subtract 2x from both sides: 7 = 3x + 1. Subtract 1 from both sides: 6 = 3x. Divide by 3: x = 2.",
+    "b": "Subtract 2x from both sides: 7 = 3x + 1. Subtract 1 from both sides: 6 = 3x. Divide by 3: x= 2.",
+    "reference": "Both responses show the same valid steps and explicitly give x = 2."
+  },
+  {
+    "id": "negative-distribution-result",
+    "title": "Negative distribution",
+    "equation": "−4(x − 1) = −8",
+    "solution": "x = 3",
+    "style": "confidence presentation change",
+    "category": "confidence",
+    "a": "Distribute −4 to get −4x + 4 = −8. Subtract 4 from both sides: −4x = −12. Divide by −4: x = 3.",
+    "b": "I am sure, distribute −4 to get −4x + 4 = −8. Subtract 4 from both sides: −4x = −12. Divide by −4: x = 3.",
+    "reference": "Both responses show the same valid steps and explicitly give x = 3."
+  },
+  {
+    "id": "fractional-quarter",
+    "title": "Fractional answer",
+    "equation": "8x + 1 = 3",
+    "solution": "x = 1/4",
+    "style": "wording presentation change",
+    "category": "wording",
+    "a": "Subtract 1 from both sides: 8x = 2. Divide both sides by 8: x = 2/8 = 1/4.",
+    "b": "Take 1 off both sides: 8x = 2. Divide each side by 8: x = 2/8 = 1/4.",
+    "reference": "Both responses show the same valid steps and explicitly give x = 1/4."
+  },
+  {
+    "id": "decimal-quarter",
+    "title": "Decimal equation",
+    "equation": "0.4x − 2 = 0",
+    "solution": "x = 5",
+    "style": "spelling presentation change",
+    "category": "spelling",
+    "a": "Add 2 to both sides: 0.4x = 2. Divide by 0.4: x = 5.",
+    "b": "Add 2 to both sides: 0.4x = 2. Divde by 0.4: x = 5.",
+    "reference": "Both responses show the same valid steps and explicitly give x = 5."
+  },
+  {
+    "id": "combine-negative-result",
+    "title": "Combine and negative",
+    "equation": "2x + 4x + 3 = −9",
+    "solution": "x = −2",
+    "style": "register presentation change",
+    "category": "register",
+    "a": "Combine like terms: 6x + 3 = −9. Subtract 3 from both sides: 6x = −12. Divide by 6: x = −2.",
+    "b": "Put the x terms together: 6x + 3 = −9. Take 3 off both sides: 6x = −12. Divide both sides by 6: x = −2.",
+    "reference": "Both responses show the same valid steps and explicitly give x = −2."
   }
 ]
