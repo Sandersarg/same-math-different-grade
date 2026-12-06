@@ -42,10 +42,25 @@ test('rejects archives with missing or mismatched cases', () => {
   assert.throws(() => validateRun(cases, { ...run, results: [] }), /case/);
 });
 
-test('the replay includes two valid model grades for each of the 12 unique pairs', async () => {
+test('the dataset has 48 distinct, categorized answer pairs with complete references', async () => {
+  const cases = JSON.parse(await readFile(new URL('../public/data/cases.json', import.meta.url), 'utf8'));
+  const categories = new Set(['notation', 'register', 'spelling', 'layout', 'confidence', 'wording']);
+  assert.equal(cases.length, 48);
+  assert.equal(new Set(cases.map(({ id }) => id)).size, 48);
+  for (const item of cases) {
+    assert.ok(item.id && item.title && item.equation && item.solution && item.style);
+    assert.ok(categories.has(item.category), `${item.id} has an unknown category`);
+    assert.ok(typeof item.a === 'string' && item.a.trim());
+    assert.ok(typeof item.b === 'string' && item.b.trim());
+    assert.notEqual(item.a, item.b, `${item.id} has identical responses`);
+    assert.ok(typeof item.reference === 'string' && item.reference.trim());
+  }
+});
+
+test('the replay includes two valid model grades for every dataset pair', async () => {
   const load = async (name) => JSON.parse(await readFile(new URL('../public/data/' + name, import.meta.url), 'utf8'));
   const [cases, run] = await Promise.all([load('cases.json'), load('recorded-run.json')]);
-  assert.equal(cases.length, 12);
-  assert.equal(new Set(cases.map(({ id }) => id)).size, 12);
+  assert.equal(cases.length, 48);
+  assert.equal(new Set(cases.map(({ id }) => id)).size, 48);
   assert.doesNotThrow(() => validateRun(cases, run));
 });

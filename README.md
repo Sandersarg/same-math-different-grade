@@ -12,14 +12,18 @@ npm start
 
 Open [the local demo](http://127.0.0.1:4173). The `public/` directory is also a complete static site.
 
+Make a prediction on any pair, then compare the evidence behind each point. Search for an equation or filter by writing style in the case browser. The run summary breaks down score gaps by category and links to the affected cases.
+
 ## Experiment
 
-- [Twelve answer pairs](public/data/cases.json) cover linear equations. Both answers in each pair represent the same reasoning, and an author-written reference accompanies each pair.
+- [48 answer pairs](public/data/cases.json) cover linear equations and six types of presentation changes. Each pair has an author-written reference describing the equivalent reasoning.
 - The model sees each answer in its own request. Each request contains the problem, answer key, shared rubric, and one anonymous response.
-- [The recorded run](public/data/recorded-run.json) stores each score and explanation returned by the model as well as the prompt, model ID, and sampling settings.
+- [The recorded run](public/data/recorded-run.json) stores each score and explanation returned by the model as well as the prompt, model ID, sampling settings, and a hash of the graded dataset.
 - The comparison counts differences in total score separately from changes in individual rubric criteria. Two scores of 2/3 can reflect entirely different grading decisions.
 
 The dataset uses fictional answers and author review. The examples have yet to be reviewed by a teacher. One run can show disagreements on these cases. To test whether they repeat or generalize, run more samples and expand the independently reviewed dataset.
+
+The expanded recording found different total scores for 2 of 48 pairs. Both were from the original dataset, and all 36 added pairs received matching totals in this run.
 
 ## Reproduce the run
 
@@ -38,4 +42,4 @@ GRADER_ENGINE='llama.cpp b13034 (04a0341f2)' npm run grade -- rerun.json
 npm test
 ```
 
-The runner discovers the served model, validates all 24 grades, and writes the new archive to `public/data/rerun.json`. To replay it in the browser, copy it over `public/data/recorded-run.json`. The app and runner share the rubric and archive validation. Results can vary with the inference backend even when sampling settings match.
+The runner discovers the served model, validates all 96 grades, and writes the new archive to `public/data/rerun.json`. To replay it in the browser, copy it over `public/data/recorded-run.json`. The app and runner share the rubric and archive validation. Results can vary with the inference backend even when sampling settings match.

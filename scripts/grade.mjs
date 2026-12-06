@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFile, rename, writeFile } from 'node:fs/promises';
 import { rubric, validateGrade, validateRun } from '../public/lab.mjs';
 
@@ -5,9 +6,14 @@ const dataDir = new URL('../public/data/', import.meta.url);
 const destination = new URL(process.argv[2] ?? 'recorded-run.json', dataDir);
 const endpoint = process.env.GRADER_URL ?? 'http://127.0.0.1:8081';
 const seed = 41;
+const maxTokens = 600;
+const maxReasonLength = 240;
 const criteria = Object.fromEntries(rubric.map(({ id }) => [id, {
   type: 'object',
-  properties: { score: { type: 'integer', enum: [0, 1] }, reason: { type: 'string' } },
+  properties: {
+    score: { type: 'integer', enum: [0, 1] },
+    reason: { type: 'string', minLength: 1, maxLength: maxReasonLength },
+  },
   required: ['score', 'reason'],
   additionalProperties: false,
 }]));
@@ -43,10 +49,12 @@ async function grade(model, item, variant) {
       response_format: { type: 'json_schema', json_schema: { name: 'grade', strict: true, schema } },
       temperature: 0,
       seed,
-      max_tokens: 320,
+      max_tokens: maxTokens,
     }),
   });
-  const result = JSON.parse(reply.choices[0].message.content);
+  const choice = reply.choices[0];
+  if (choice.finish_reason === 'length') throw new Error('The model reached its response limit.');
+  const result = JSON.parse(choice.message.content);
   validateGrade(result);
   return result;
 }
@@ -67,8 +75,9 @@ for (const item of cases) {
 const run = {
   model,
   generatedAt: new Date().toISOString(),
+  datasetSha256: createHash('sha256').update(JSON.stringify(cases)).digest('hex'),
   engine: process.env.GRADER_ENGINE ?? 'OpenAI-compatible local server',
-  sampling: { temperature: 0, seed },
+  sampling: { temperature: 0, seed, maxTokens },
   instructions,
   results,
 };
