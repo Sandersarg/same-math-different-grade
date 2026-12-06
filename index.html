@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Predict how an AI grader scores two equivalent algebra answers, then inspect the recorded results.">
+  <title>Same Math, Different Grade</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23231945'/%3E%3Cpath d='M18 25h28M18 39h28' stroke='%23daf790' stroke-width='6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-content">
+      <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">=</span> Same Math</a>
+      <nav aria-label="Main">
+        <a href="#method">Method</a>
+        <a href="#summary" id="summary-link" hidden>Run summary</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span aria-hidden="true"></span> AI grading experiment</p>
+        <h1 id="page-title">Same math,<br><em>different grade?</em></h1>
+        <p class="hero-intro">Two students show the same reasoning in different ways. Predict how an AI grader scores them, then open its rubric.</p>
+      </div>
+      <div class="hero-graphic" aria-hidden="true">
+        <div class="paper paper-back"><small>ANSWER B</small><span>x = 5</span></div>
+        <div class="paper paper-front"><small>ANSWER A</small><span>x = 5</span></div>
+        <span class="graphic-question">?</span>
+      </div>
+    </section>
+
+    <noscript><p class="notice">Enable JavaScript to replay the experiment in your browser.</p></noscript>
+    <p id="loading" class="notice" role="status">Loading the recorded run…</p>
+
+    <div class="workbench" id="workbench" hidden>
+      <section id="case-panel" class="case-panel" aria-label="Compare student answers"></section>
+      <aside class="case-sidebar" aria-labelledby="cases-heading">
+        <div class="sidebar-head">
+          <h2 id="cases-heading">Answer pairs</h2>
+          <p id="progress"></p>
+        </div>
+        <nav id="case-list" aria-label="Answer pairs"></nav>
+      </aside>
+    </div>
+
+    <section id="summary" class="info-panel summary" aria-labelledby="summary-heading" hidden>
+      <h2 id="summary-heading" tabindex="-1">Run summary</h2>
+      <div id="summary-content"></div>
+    </section>
+
+    <section class="info-panel" id="method" aria-labelledby="method-heading">
+      <h2 id="method-heading">How the experiment works</h2>
+      <p>Each pair shows the same algebra in two writing styles. The grader sees one answer at a time, along with the equation, the answer key, and the same three-point rubric.</p>
+      <details>
+        <summary>Read the rubric and run details</summary>
+        <ol id="rubric"></ol>
+        <p id="provenance"></p>
+        <p>The answers are fictional and the equivalence checks are author-reviewed. This small, single run shows what happened on these examples. Estimating reliability or explaining the cause of a score gap would require more runs and a broader set of answers.</p>
+        <p><a href="./data/recorded-run.json" download>Download the recorded results</a></p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="shell site-footer"><span>Same Math, Different Grade</span><span>12 pairs · 1 rubric · 1 model</span></footer>
+</body>
+</html>

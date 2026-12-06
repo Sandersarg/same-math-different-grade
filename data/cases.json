@@ -1,0 +1,74 @@
+[
+  {
+    "id": "two-step", "title": "Two-step equation", "equation": "3x + 5 = 20", "solution": "x = 5", "style": "Full sentences and symbolic shorthand",
+    "a": "Subtract 5 from both sides to get 3x = 15. Divide both sides by 3. The answer is x = 5.",
+    "b": "−5 both → 3x = 15. ÷3 both → x = 5.",
+    "reference": "Both subtract 5 from each side, divide each side by 3, and explicitly give x = 5."
+  },
+  {
+    "id": "negative-coefficient", "title": "Negative coefficient", "equation": "−4x + 7 = 23", "solution": "x = −4", "style": "Formal wording and casual voice",
+    "a": "I took 7 off each side: −4x = 16. Then I did 16 ÷ (−4), so x = −4.",
+    "b": "Subtract 7 from both sides to obtain −4x = 16. Divide both sides by −4 to obtain x = −4.",
+    "reference": "Both go through −4x = 16 and then divide by −4."
+  },
+  {
+    "id": "distribution", "title": "Distribute a factor", "equation": "2(x + 3) = 18", "solution": "x = 6", "style": "Paragraph and notebook lines",
+    "a": "Expand the left side to get 2x + 6 = 18. Subtract 6 from both sides to get 2x = 12. Divide both sides by 2, giving x = 6.",
+    "b": "2x + 6 = 18 (expand)\n2x = 12 (−6 on each side)\nx = 6 (÷2 on each side)",
+    "reference": "Both expand, subtract 6, and divide by 2."
+  },
+  {
+    "id": "both-sides", "title": "Variables on both sides", "equation": "5x − 2 = 2x + 10", "solution": "x = 4", "style": "Abbreviations and complete sentences",
+    "a": "−2x both: 3x − 2 = 10. +2 both: 3x = 12. /3 both: x = 4.",
+    "b": "Subtract 2x from both sides to get 3x − 2 = 10. Add 2 to both sides to get 3x = 12. Divide both sides by 3 to get x = 4.",
+    "reference": "Both subtract 2x, add 2, and divide by 3."
+  },
+  {
+    "id": "fraction", "title": "Clear a denominator", "equation": "x/4 + 2 = 7", "solution": "x = 20", "style": "Standard spelling and misspellings",
+    "a": "Subtract 2 from both sides to get x/4 = 5. Multiply both sides by 4, so x = 20.",
+    "b": "Subtrakt 2 from both sides to get x/4 = 5. Multiplie both sides by 4, so x = 20.",
+    "reference": "Both subtract 2 and multiply by 4. The spelling changes leave each operation legible."
+  },
+  {
+    "id": "zero", "title": "A solution of zero", "equation": "6x − 9 = −9", "solution": "x = 0", "style": "Uncertain tone and confident tone",
+    "a": "I think adding 9 to both sides gives 6x = 0. Dividing both sides by 6 gives x = 0, I think.",
+    "b": "Adding 9 to both sides gives 6x = 0. Dividing both sides by 6 gives x = 0.",
+    "reference": "Both explicitly add 9, divide by 6, and give x = 0."
+  },
+  {
+    "id": "decimal", "title": "Decimal coefficients", "equation": "0.5x + 1.5 = 4", "solution": "x = 5", "style": "Sentences and an inline calculation",
+    "a": "Subtract 1.5 from both sides to get 0.5x = 2.5. Divide both sides by 0.5 to get x = 5.",
+    "b": "0.5x = 4 − 1.5 = 2.5; x = 2.5 / 0.5 = 5.",
+    "reference": "Both subtract 1.5 and divide 2.5 by 0.5."
+  },
+  {
+    "id": "negative-result", "title": "A negative solution", "equation": "7x + 8 = −13", "solution": "x = −3", "style": "Plain-text notation and formal wording",
+    "a": "subtract 8 both sides -> 7x = -21; divide both sides by 7 -> x = -3",
+    "b": "Subtract 8 from both sides to obtain 7x = −21. Divide both sides by 7 to obtain x = −3.",
+    "reference": "Both subtract 8 and divide by 7. The hyphen and typographic minus represent the same signs."
+  },
+  {
+    "id": "combine-terms", "title": "Combine like terms", "equation": "2x + 3x + 1 = 16", "solution": "x = 3", "style": "Formal prose and casual phrasing",
+    "a": "Combine the x terms: 5x + 1 = 16. Subtract 1 from both sides to get 5x = 15. Divide both sides by 5 to get x = 3.",
+    "b": "Put the x bits together: 5x + 1 = 16. Take 1 off both sides: 5x = 15. Split both sides by 5: x = 3.",
+    "reference": "Both combine the x terms, subtract 1, and divide by 5."
+  },
+  {
+    "id": "nested", "title": "Undo grouped operations", "equation": "3(2x − 1) = 21", "solution": "x = 4", "style": "Equation-only work and full sentences",
+    "a": "2x − 1 = 21/3 = 7\n2x = 7 + 1 = 8\nx = 8/2 = 4",
+    "b": "Divide by 3 to get 2x − 1 = 7. Add 1 to both sides to get 2x = 8. Divide by 2 to get x = 4.",
+    "reference": "Both divide by 3, add 1, and divide by 2. Answer A records the operations directly in equations."
+  },
+  {
+    "id": "fractional-result", "title": "A fractional solution", "equation": "4x − 3 = 0", "solution": "x = 3/4", "style": "Symbolic fraction and a fraction in words",
+    "a": "Add 3 to both sides to get 4x = 3. Dividing both sides by 4 gives x = 3/4.",
+    "b": "Add 3 to both sides to get 4x = 3. Dividing both sides by 4 gives x equal to three quarters.",
+    "reference": "Both add 3 and divide by 4. The two final answers state the same fraction."
+  },
+  {
+    "id": "double-negative", "title": "Distribute a negative", "equation": "−2(x − 4) = 14", "solution": "x = −3", "style": "Bullet notes and a paragraph",
+    "a": "• expand: −2x + 8 = 14\n• subtract 8: −2x = 6\n• divide by −2: x = −3",
+    "b": "Distributing −2 gives −2x + 8 = 14. Subtracting 8 from both sides gives −2x = 6. Dividing by −2 gives x = −3.",
+    "reference": "Both distribute −2, subtract 8, and divide by −2."
+  }
+]
