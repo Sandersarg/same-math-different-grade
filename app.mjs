@@ -266,11 +266,10 @@ function initialize(cases, run) {
   for (const { rule } of rubric) select('rubric').append(element('li', rule));
   const formattedDate = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(run.generatedAt));
   select('provenance').textContent = 'Recorded model: ' + run.model + ' · ' + run.engine + ' · ' + formattedDate + ' UTC';
-  select('summary-link').addEventListener('click', (event) => { event.preventDefault(); showSummary(); });
+  window.addEventListener('show-recorded-summary', showSummary);
   select('summary-link').hidden = false;
   const categoryLabel = categories.size === 1 ? ' category' : ' categories';
   select('dataset-count').textContent = cases.length + ' cases · ' + categories.size + categoryLabel;
-  select('footer-count').textContent = cases.length + ' pairs · ' + rubric.length + ' rubric criteria · 1 recorded model';
   select('loading').hidden = true;
   select('workbench').hidden = false;
   refreshCases();

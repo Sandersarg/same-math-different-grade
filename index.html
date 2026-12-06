@@ -3,76 +3,75 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f2ec">
+  <meta name="theme-color" content="#f2f4ed">
   <title>Same Math, Different Grade</title>
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./activities.css">
   <link rel="stylesheet" href="./gradebench.css">
+  <script type="module" src="./views.mjs"></script>
   <script type="module" src="./app.mjs"></script>
   <script type="module" src="./activities.mjs"></script>
 </head>
 <body>
-  <a class="skip-link" href="#first-trial">Skip to the first experiment</a>
+  <a class="skip-link" id="skip-to-view" href="#first-trial">Skip to the activity</a>
   <header class="site-header">
     <div class="shell header-content">
-      <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">∴</span><span>Same Math</span></a>
+      <a class="brand" href="#first-trial"><span class="brand-icon" aria-hidden="true">=</span><span>Same Math</span></a>
       <nav aria-label="Main navigation">
-        <a href="#answer-lab">Lab</a>
-        <a href="#case-library">Cases</a>
-        <a href="#gradebench">Benchmarks</a>
+        <a href="#first-trial" data-nav="play" aria-current="page">Play</a>
+        <a href="#answer-lab" data-nav="lab">Lab</a>
+        <a href="#case-library" data-nav="cases">Cases</a>
+        <a href="#gradebench" data-nav="benchmarks">Benchmarks</a>
       </nav>
     </div>
   </header>
 
   <main class="shell">
-    <section class="hero" aria-labelledby="page-title">
-      <p class="hero-topline">AI grading lab</p>
-      <div class="hero-copy">
+    <div class="play-stage" data-view="play">
+      <div class="stage-title">
         <h1 id="page-title">Same math.<br><em>Different grade?</em></h1>
-        <p class="hero-intro">Predict a grade. Change one thing. Find out what the AI actually noticed.</p>
+        <p>Two answers. One equation. You call it.</p>
+        <div class="stage-mark" aria-hidden="true"><span>=</span><span>?</span></div>
       </div>
-      <div class="hero-stamp" aria-hidden="true"><span>ONE<br>RUBRIC</span><b>≠</b><span>ONE<br>OUTCOME?</span></div>
-    </section>
+      <section class="first-trial" id="first-trial" aria-labelledby="first-title" tabindex="-1">
+        <h2 id="first-title">Will AI give them the same score?</h2>
+        <div id="first-content"><p role="status">Loading the challenge…</p></div>
+        <noscript><p>Enable JavaScript to play the challenge.</p></noscript>
+      </section>
+    </div>
 
-    <section class="info-panel activity first-trial" id="first-trial" aria-labelledby="first-title" tabindex="-1">
+    <section class="info-panel activity" id="answer-lab" aria-labelledby="live-title" tabindex="-1" data-view="lab" hidden>
       <div class="activity-header">
-        <h2 id="first-title">Would these get the same score?</h2>
-        <span class="activity-badge">Start here</span>
+        <h1 id="live-title">Change one thing</h1>
       </div>
-      <div id="first-content"><p role="status">Loading the first experiment…</p></div>
-    </section>
-
-    <section class="info-panel activity" id="answer-lab" aria-labelledby="live-title" tabindex="-1">
-      <div class="activity-header">
-        <h2 id="live-title">Change one thing</h2>
-        <span class="activity-badge">Live on your device</span>
-      </div>
-      <p>Change how an answer is written, or remove a step. Keep the question and grading rules fixed so you can see what changed the score.</p>
       <form id="live-form" hidden>
-        <div class="activity-equation"><span id="live-case-title"></span><strong id="live-equation"></strong></div>
+        <div class="activity-equation"><span>Solve for x</span><strong id="live-equation"></strong></div>
         <div class="activity-answers">
-          <div class="activity-answer"><h3>Original answer</h3><p id="original-answer"></p></div>
-          <div class="activity-edit"><label for="edited-answer">Your edited answer</label><textarea id="edited-answer" rows="4" maxlength="800" required spellcheck="false"></textarea></div>
+          <div class="activity-answer"><h2>Original answer</h2><p id="original-answer"></p></div>
+          <div class="activity-edit"><label for="edited-answer">Edit this answer</label><textarea id="edited-answer" rows="4" maxlength="800" required spellcheck="false"></textarea></div>
         </div>
         <div id="lab-presets" class="activity-actions"></div>
         <div class="activity-actions">
-          <button type="submit" class="btn primary" id="live-submit">Compare live scores</button>
+          <button type="submit" class="btn primary" id="live-submit">Compare scores</button>
           <button type="button" class="btn" id="live-cancel" hidden>Cancel grading</button>
-          <a href="#recorded-examples">Browse recorded results</a>
         </div>
-        <p class="activity-note">The first live run downloads about 483 MB on WebGPU or 512 MB on CPU. Your answer is processed on your device. No account or API key is needed.</p>
+        <p class="activity-note">Runs on your device · 483–512 MB first download</p>
+        <details class="lesson-details lab-options" id="live-fallback">
+          <summary>About live grading</summary>
+          <p>Qwen grades each answer with the same rules. No account or API key is needed.</p>
+          <a href="#recorded-examples">Browse recorded results</a>
+        </details>
         <p id="live-status" role="status"></p>
         <div id="live-result" hidden></div>
         <details id="lab-reference" class="lesson-details" hidden><summary>Check the expected points</summary><div id="lab-reference-content"></div></details>
       </form>
     </section>
 
-    <section class="info-panel activity" id="case-library" aria-labelledby="library-title">
+    <section class="info-panel activity" id="case-library" aria-labelledby="library-title" tabindex="-1" data-view="library" hidden>
       <div class="activity-header">
-        <h2 id="library-title">Explore the case library</h2>
-        <span class="activity-badge">1,000 controlled experiments</span>
+        <h1 id="library-title">Case library</h1>
+        <a class="view-link" href="#recorded-examples">Recorded results</a>
       </div>
-      <p>Browse cases by what changed. Open any case in the live lab and compare it with the expected points.</p>
       <div id="library-controls" class="library-controls" hidden>
         <label for="library-search">Search cases <input id="library-search" type="search" placeholder="Equation, title, or category"></label>
         <label for="library-mode">Show <select id="library-mode"><option value="featured">12 featured cases</option><option value="all">All cases</option></select></label>
@@ -86,59 +85,56 @@
       </div>
     </section>
 
-    <section class="info-panel activity" id="gradebench" aria-label="Published GradeBench model comparison"></section>
-
-    <div class="recorded-heading" id="recorded-examples">
-      <h2>Explore recorded grades</h2>
-      <p id="dataset-count"></p>
-      <a href="#summary" id="summary-link" hidden>Recorded run summary</a>
-    </div>
-    <noscript><p class="notice">Enable JavaScript to replay the experiment in your browser.</p></noscript>
-    <p id="loading" class="notice" role="status">Loading the recorded run…</p>
-
-    <div class="workbench" id="workbench" hidden>
-      <section id="case-panel" class="case-panel" aria-label="Compare student answers" tabindex="-1"></section>
-      <aside class="case-sidebar" aria-labelledby="cases-heading">
-        <div class="sidebar-head">
-          <h2 id="cases-heading">Answer pairs</h2>
-          <p id="progress"></p>
-        </div>
-        <div class="case-tools" id="case-tools" tabindex="-1">
-          <label class="search-label" for="case-search">Find a case</label>
-          <input id="case-search" type="search" placeholder="Title, equation, style…" autocomplete="off">
-          <label class="search-label" for="category-filter">Category</label>
-          <select id="category-filter"><option value="all">All categories</option></select>
-          <button id="gap-filter" class="gap-filter" type="button" hidden aria-pressed="false">Show score gaps <span id="gap-count"></span></button>
-          <p id="case-count" class="case-count" aria-live="polite"></p>
-        </div>
-        <nav id="case-list" aria-label="Answer pairs"></nav>
-        <p id="empty-cases" class="empty-cases" hidden>No cases match these filters. Try another search or category.</p>
-      </aside>
+    <div data-view="benchmarks" hidden>
+      <section id="gradebench" tabindex="-1" aria-label="Published GradeBench model comparison"></section>
     </div>
 
-    <section id="summary" class="info-panel summary" aria-labelledby="summary-heading" hidden>
-      <div class="summary-heading-row"><h2 id="summary-heading" tabindex="-1">Run summary</h2><span class="summary-mark" aria-hidden="true">∑</span></div>
-      <div id="summary-content"></div>
-    </section>
+    <div data-view="recorded" hidden>
+      <div class="recorded-heading" id="recorded-examples" tabindex="-1">
+        <h1>Recorded results</h1>
+        <a class="view-link" href="#case-library">Case library</a>
+        <p id="dataset-count"></p>
+        <a href="#summary" id="summary-link" hidden>Recorded run summary</a>
+      </div>
+      <noscript><p class="notice">Enable JavaScript to replay the experiment in your browser.</p></noscript>
+      <p id="loading" class="notice" role="status">Loading the recorded run…</p>
 
-    <section class="info-panel method" id="method" aria-labelledby="method-heading">
-      <h2 id="method-heading">How the model grades</h2>
-      <p>A language model learns patterns during training by practicing how to predict the next piece of text. When we give the trained model an answer and some grading rules, it uses those patterns to generate its response one piece at a time.</p>
-      <ol>
-        <li><strong>Input.</strong> The model receives the problem, answer key, grading rules, and one student answer. It grades the two answers separately.</li>
-        <li><strong>Output.</strong> The model returns a score and a written explanation for each rule.</li>
-        <li><strong>Check.</strong> Compare each explanation with the work the student actually wrote. For example, if the model says the final value is missing, see whether you can find it in the answer.</li>
-      </ol>
-      <p>The explanations are the model’s account of its grading. Comparing them with the student’s work lets you check where that account holds up.</p>
-      <details>
-        <summary>Read the rubric and run details</summary>
-        <ol id="rubric"></ol>
-        <p id="provenance"></p>
-        <p>The answers are fictional and the equivalence checks are author-reviewed. This single run shows what happened on these examples. Estimating reliability or explaining the cause of a score gap would require more runs and a broader set of answers.</p>
-        <p><a href="./data/recorded-run.json" download>Download the recorded results</a></p>
-      </details>
-    </section>
+      <div class="workbench" id="workbench" hidden>
+        <section id="case-panel" class="case-panel" aria-label="Compare student answers" tabindex="-1"></section>
+        <aside class="case-sidebar" aria-labelledby="cases-heading">
+          <div class="sidebar-head">
+            <h2 id="cases-heading">Answer pairs</h2>
+            <p id="progress"></p>
+          </div>
+          <div class="case-tools" id="case-tools" tabindex="-1">
+            <label class="search-label" for="case-search">Find a case</label>
+            <input id="case-search" type="search" placeholder="Title, equation, style…" autocomplete="off">
+            <label class="search-label" for="category-filter">Category</label>
+            <select id="category-filter"><option value="all">All categories</option></select>
+            <button id="gap-filter" class="gap-filter" type="button" hidden aria-pressed="false">Show score gaps <span id="gap-count"></span></button>
+            <p id="case-count" class="case-count" aria-live="polite"></p>
+          </div>
+          <nav id="case-list" aria-label="Answer pairs"></nav>
+          <p id="empty-cases" class="empty-cases" hidden>No cases match these filters. Try another search or category.</p>
+        </aside>
+      </div>
+
+      <section id="summary" class="info-panel summary" aria-labelledby="summary-heading" hidden>
+        <div class="summary-heading-row"><h2 id="summary-heading" tabindex="-1">Run summary</h2><span class="summary-mark" aria-hidden="true">∑</span></div>
+        <div id="summary-content"></div>
+      </section>
+
+      <section class="info-panel method" id="method" tabindex="-1" aria-labelledby="method-heading">
+        <details>
+          <summary id="method-heading">How the model grades</summary>
+          <p>During training, a language model learns patterns by predicting text. It uses those patterns and the grading instructions to produce an answer.</p>
+          <p>The model receives the problem, answer key, grading rules, and one answer. It returns a score and explanation for each rule. Check its explanation against what the student wrote.</p>
+          <ol id="rubric"></ol>
+          <p id="provenance"></p>
+          <p><a href="./data/recorded-run.json" download>Download the recorded results</a></p>
+        </details>
+      </section>
+    </div>
   </main>
-  <footer class="shell site-footer"><span>Same Math, Different Grade</span><span id="footer-count"></span></footer>
 </body>
 </html>

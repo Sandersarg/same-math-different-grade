@@ -31,31 +31,40 @@ function renderFirstTrial(item, recorded) {
   validateGrade(recorded.a);
   validateGrade(recorded.b);
   const first = find('first-content');
+  const stageMark = document.querySelector('.stage-mark');
+  const stageMarks = [...stageMark.children];
   const equation = make('div', undefined, 'activity-equation first-equation');
   equation.append(make('span', 'Solve for x'), make('strong', item.equation));
   const cards = make('div', undefined, 'activity-answers');
   cards.append(answerCard('Answer A', item.a), answerCard('Answer B', item.b));
-  const actions = make('div', undefined, 'activity-actions');
+  const actions = make('div', undefined, 'activity-actions prediction-actions');
   const reveal = make('div', undefined, 'first-reveal');
   reveal.id = 'first-reveal';
   reveal.hidden = true;
 
   function show(prediction) {
     const { totals, sameTotal } = compare(recorded.a, recorded.b);
-    const heading = make('h3', 'The model gave A ' + totals[0] + '/3 and B ' + totals[1] + '/3');
+    for (const [index, card] of [...cards.children].entries()) {
+      card.querySelector('h3').append(make('span', totals[index] + '/3', 'trial-score'));
+      stageMarks[index].textContent = String(totals[index]);
+    }
+    stageMark.classList.add('scored');
+    const heading = make('h3', sameTotal ? 'Same score' : 'Different scores');
     heading.tabIndex = -1;
-    const predictionNote = make('p', sameTotal === prediction ? 'Your prediction matched the recorded run.' : 'The recorded run went the other way.');
-    const explanation = make('blockquote', recorded.b.answer.reason);
-    const feedback = make('p', 'Select a piece of Answer B to check the claim.', 'evidence-feedback');
+    const predictionNote = make('p', sameTotal === prediction ? 'You called it.' : 'Your guess was off.');
+    const reason = recorded.b.answer.reason;
+    const explanation = make('blockquote');
+    explanation.append(make('strong', 'Qwen on B. '), reason.split(/(?<=[.!?])\s+/)[0]);
+    const feedback = make('p', '', 'evidence-feedback');
     feedback.id = 'evidence-feedback';
     feedback.setAttribute('role', 'status');
     const choices = make('div', undefined, 'activity-actions');
     const finalAnswerFeedback = recorded.b.answer.score === 0
-      ? 'Exactly. That is the final answer, written explicitly in Answer B. The model gave it zero for this rule.'
-      : 'Exactly. That is the final answer, written explicitly in Answer B. The model awarded this point.';
+      ? 'Exactly. B gives the final answer. Qwen missed it.'
+      : 'Exactly. B gives the final answer and earned the point.';
     const fragments = [
-      ['−5 both', 'This describes subtracting 5 from both sides. Look for an equation that also states the final answer.'],
-      ['3x = 15', 'This is an intermediate equation. Look for the value of x after dividing by 3.'],
+      ['−5 both', 'That is the first step. Look for the final value of x.'],
+      ['3x = 15', 'That is an intermediate equation. What is x after dividing by 3?'],
       [item.solution, finalAnswerFeedback],
     ];
     for (const [fragment, message] of fragments.filter(([text]) => item.b.includes(text))) {
@@ -65,15 +74,30 @@ function renderFirstTrial(item, recorded) {
       }));
       choices.lastElementChild.setAttribute('aria-pressed', 'false');
     }
-    const next = make('a', 'Try changing the answer');
+    const next = make('a', 'Try changing the answer', 'btn primary');
     next.href = '#answer-lab';
-    reveal.replaceChildren(heading, predictionNote, make('h4', 'What the model said about Answer B'), explanation, choices, feedback, next);
+    const nextActions = make('div', undefined, 'activity-actions');
+    const reset = button('Play again', () => {
+      for (const score of cards.querySelectorAll('.trial-score')) score.remove();
+      stageMarks[0].textContent = '=';
+      stageMarks[1].textContent = '?';
+      stageMark.classList.remove('scored');
+      reveal.hidden = true;
+      actions.hidden = false;
+      actions.firstElementChild.focus();
+    }, 'btn quiet');
+    nextActions.append(next, reset);
+    reveal.replaceChildren(
+      heading, predictionNote, explanation,
+      make('h4', 'Find the final answer in B.'),
+      choices, feedback, nextActions,
+    );
     reveal.hidden = false;
     actions.hidden = true;
     heading.focus();
   }
 
-  actions.append(button('Same score', () => show(true), 'btn primary'), button('Different scores', () => show(false)));
+  actions.append(button('Same score', () => show(true), 'btn choice'), button('Different scores', () => show(false), 'btn choice'));
   first.replaceChildren(equation, cards, actions, reveal);
 }
 
@@ -127,10 +151,9 @@ function selectCase(item, start = false) {
     referenceScores.set(item.a.trim(), item.expected.a);
     referenceScores.set(item.b.trim(), item.expected.b);
   }
-  find('live-case-title').textContent = item.title;
   find('live-equation').textContent = item.equation;
   find('original-answer').textContent = current.a;
-  editor.value = current.a;
+  editor.value = start ? current.a : item.b;
   const presets = find('lab-presets');
   const edit = (value) => {
     resetResult();
@@ -154,7 +177,7 @@ function renderLiveResult(a, b, label) {
   validateGrade(a);
   validateGrade(b);
   const { totals, changed } = compare(a, b);
-  const heading = make('h3', 'Original ' + totals[0] + '/3 · Edited ' + totals[1] + '/3');
+  const heading = make('h2', 'Original ' + totals[0] + '/3 · Edited ' + totals[1] + '/3');
   heading.tabIndex = -1;
   const output = make('div', undefined, 'criteria activity-criteria');
   const expectedA = referenceScores.get(current.a.trim());
@@ -162,7 +185,7 @@ function renderLiveResult(a, b, label) {
   for (const { id, rule, label: criterionLabel } of rubric) {
     const difference = changed.includes(id);
     const criterion = make('section', undefined, difference ? 'criterion is-gap' : 'criterion');
-    const criterionTitle = make('h4', criterionLabel);
+    const criterionTitle = make('h3', criterionLabel);
     if (difference) criterionTitle.append(make('span', 'Point changed', 'criterion-note'));
     const grades = make('div', undefined, 'grades');
     for (const [side, entry] of [['Original', a[id]], ['Edited', b[id]]]) {
@@ -188,7 +211,6 @@ function renderLiveResult(a, b, label) {
   liveResult.replaceChildren(
     heading,
     make('p', 'Live result · ' + label, 'activity-note'),
-    make('p', 'Qwen chooses 0 or 1 for each rule. Check its choices against the steps in your answer.', 'activity-note'),
     output,
   );
   liveResult.hidden = false;
@@ -231,6 +253,7 @@ liveForm.addEventListener('submit', async (event) => {
   } catch (error) {
     if (pending !== request) return;
     liveStatus.textContent = 'Live grading could not finish. ' + (error instanceof Error ? error.message + ' ' : '') + 'Retry or browse the recorded results.';
+    find('live-fallback').open = true;
   } finally {
     if (pending === request) {
       pending = undefined;
@@ -275,9 +298,9 @@ function renderLibrary(cases) {
     for (const item of visible) {
       const open = button(undefined, () => {
         selectCase(item);
-        find('answer-lab').focus();
+        location.hash = 'answer-lab';
       }, 'library-case');
-      open.append(make('span', item.title), make('strong', item.equation), make('small', item.style));
+      open.append(make('strong', item.equation), make('small', item.style));
       list.append(open);
     }
     previous.disabled = page === 0;
@@ -308,10 +331,21 @@ Promise.all([load('cases.json'), load('recorded-run.json')]).then(([cases, run])
   liveStatus.textContent = 'The lab could not load the starter example.';
 });
 
-load('expanded-cases.json').then(renderLibrary).catch(() => {
-  find('library-count').textContent = 'The expanded library could not load. Try the recorded examples below.';
-});
+const secondaryViews = {
+  library: () => load('expanded-cases.json').then(renderLibrary).catch(() => {
+    find('library-count').textContent = 'The library could not load. Try the recorded results.';
+  }),
+  benchmarks: () => import('./gradebench.mjs')
+    .then(({ renderGradeBench }) => renderGradeBench(find('gradebench')))
+    .catch(() => { find('gradebench').textContent = 'The benchmark comparison could not load.'; }),
+};
 
-import('./gradebench.mjs')
-  .then(({ renderGradeBench }) => renderGradeBench(find('gradebench')))
-  .catch(() => { find('gradebench').textContent = 'The benchmark comparison could not load.'; });
+function loadSecondaryView(name) {
+  const start = secondaryViews[name];
+  if (!start) return;
+  delete secondaryViews[name];
+  start();
+}
+
+window.addEventListener('activity-view-change', ({ detail }) => loadSecondaryView(detail));
+loadSecondaryView(document.querySelector('[data-view]:not([hidden])').dataset.view);

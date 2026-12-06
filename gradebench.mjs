@@ -18,9 +18,8 @@ export async function renderGradeBench(container) {
   const section = el('section', 'gradebench');
   section.setAttribute('aria-labelledby', 'gradebench-title');
   const header = el('header', 'gradebench__header');
-  header.append(el('p', 'gradebench__eyebrow', `${data.benchmark} · Pensive · snapshot ${data.snapshotDate}`));
-  header.append(el('h2', 'gradebench__title', 'Can models grade like instructors?'));
-  header.append(el('p', 'gradebench__intro', `${data.population}. An exact rubric match means the model chose every grading item the instructor chose. Each bar is a five-run mean and the range shows the worst and best runs.`));
+  header.append(el('h1', 'gradebench__title', 'How closely do models match teachers?'));
+  header.append(el('p', 'gradebench__intro', `${data.population} · mean and range across five runs`));
   section.append(header);
 
   const figure = el('figure', 'gradebench__figure');
@@ -69,9 +68,10 @@ export async function renderGradeBench(container) {
   figure.append(list);
   section.append(figure);
 
-  const note = el('aside', 'gradebench__example');
-  note.append(el('p', 'gradebench__eyebrow', 'A grading miss, in context'));
-  note.append(el('h3', 'gradebench__example-title', data.example.title));
+  const note = el('details', 'gradebench__example');
+  note.append(el('summary', 'gradebench__example-title', 'What this chart measures'));
+  note.append(el('p', 'gradebench__example-copy', 'An exact rubric match means the model chose every grading item the instructor chose.'));
+  note.append(el('h2', 'gradebench__example-title', data.example.title));
   note.append(el('p', 'gradebench__example-copy', data.example.text));
   const link = el('a', 'gradebench__source', 'Read the source example');
   link.href = data.example.source;
