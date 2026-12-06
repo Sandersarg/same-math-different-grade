@@ -76,10 +76,12 @@ h1 em { color: var(--mint); font-family: Georgia, serif; font-weight: 500; }
 .reference { color: var(--muted); font-size: .85rem; line-height: 1.5; }
 .style-note { margin: 11px 0 0; color: var(--muted); font-size: .78rem; }
 .style-note strong { color: var(--ink); }
+.learning-check { margin: 13px 0 0; line-height: 1.5; }
 .criteria { display: grid; gap: 8px; margin: 13px 0; }
 .criterion { padding: 11px 12px 12px; border: 1px solid var(--line); }
 .criterion.is-gap { border-color: #d99575; background: #fffaf6; box-shadow: inset 3px 0 var(--clay); }
 .criterion h4 { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin: 0 0 9px; font-size: .87rem; }
+.criterion-rule { margin: 0 0 9px; color: var(--muted); font-size: .88rem; line-height: 1.45; }
 .criterion-note { padding: 3px 6px; color: var(--clay); background: var(--clay-wash); font: 700 .61rem var(--mono); text-transform: uppercase; letter-spacing: .05em; }
 .grades { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .grade-evidence { min-width: 0; padding: 9px 10px; background: #f6f6f0; }
@@ -88,6 +90,10 @@ h1 em { color: var(--mint); font-family: Georgia, serif; font-weight: 500; }
 .grade-evidence.is-lost strong { color: var(--clay); }
 .grade-evidence p { margin: 0; font-size: .94rem; line-height: 1.45; overflow-wrap: anywhere; }
 .reference-check { padding-top: 10px; border-top: 1px solid var(--line); }
+.lesson-details { margin-top: 12px; color: var(--muted); line-height: 1.5; }
+.lesson-details summary { min-height: 44px; padding-block: 9px; color: var(--forest); font-weight: 700; }
+.lesson-details ol { padding-left: 1.5em; }
+.grader-input pre { padding: 12px; background: var(--paper); white-space: pre-wrap; overflow-wrap: anywhere; font: .85rem/1.5 var(--mono); }
 .sidebar-head { display: flex; justify-content: space-between; align-items: end; gap: 8px; padding: 16px 16px 13px; border-bottom: 1px solid var(--line); }
 .sidebar-head h2 { margin: 0; font: 600 1.25rem Georgia, serif; letter-spacing: -.03em; }
 #progress { flex: 0 0 auto; margin: 0; color: var(--muted); font: .67rem var(--mono); }

@@ -29,7 +29,7 @@ function answerCard(label, answer, score) {
   return card;
 }
 
-function resultDetails(item, grades, comparison, prediction) {
+function resultDetails(item, grades, comparison, prediction, instructions) {
   const { sameTotal, changed } = comparison;
   const section = element('section', undefined, 'result');
   const banner = element('div', undefined, sameTotal ? 'result-banner' : 'result-banner is-gap');
@@ -39,12 +39,21 @@ function resultDetails(item, grades, comparison, prediction) {
   banner.append(title, element('p', prediction === sameTotal ? 'Your prediction matched the recorded run.' : 'The recorded run went the other way.'));
   section.append(banner, element('p', 'Writing styles: ' + item.style, 'style-note'));
 
+  const check = element('p', undefined, 'learning-check');
+  check.append(
+    element('strong', 'Check the evidence. '),
+    changed.length
+      ? 'Pick a rule marked “Scored differently.” Does each explanation match what the student wrote?'
+      : 'Pick one rule and find the part of each answer that supports the model’s explanation.',
+  );
+  section.append(check);
+
   const criteria = element('div', undefined, 'criteria');
-  for (const { id, label } of rubric) {
+  for (const { id, label, rule } of rubric) {
     const differs = changed.includes(id);
     const criterion = element('section', undefined, differs ? 'criterion is-gap' : 'criterion');
     const heading = element('h4', label);
-    if (differs) heading.append(element('span', 'Changed criterion', 'criterion-note'));
+    if (differs) heading.append(element('span', 'Scored differently', 'criterion-note'));
     const columns = element('div', undefined, 'grades');
     for (const variant of ['a', 'b']) {
       const { score, reason } = grades[variant][id];
@@ -54,13 +63,22 @@ function resultDetails(item, grades, comparison, prediction) {
       evidence.append(evidenceHead, element('p', reason));
       columns.append(evidence);
     }
-    criterion.append(heading, columns);
+    criterion.append(heading, element('p', rule, 'criterion-rule'), columns);
     criteria.append(criterion);
   }
 
   const reference = element('p', undefined, 'reference reference-check');
-  reference.append(element('strong', 'Reference check. '), item.reference);
+  reference.append(element('strong', 'Math check. '), item.reference);
   section.append(criteria, reference);
+  if (typeof instructions === 'string' && instructions.trim()) {
+    const input = element('details', undefined, 'lesson-details grader-input');
+    input.append(
+      element('summary', 'See the instructions the model received'),
+      element('p', 'For each answer, the model also received the problem ' + item.equation + ' and the answer key ' + item.solution + '.'),
+      element('pre', instructions),
+    );
+    section.append(input);
+  }
   return section;
 }
 
@@ -208,7 +226,7 @@ function initialize(cases, run) {
 
     const answers = element('div', undefined, 'answers');
     answers.append(answerCard('A', item.a, comparison?.totals[0]), answerCard('B', item.b, comparison?.totals[1]));
-    const body = seen ? resultDetails(item, pair, comparison, revealed.get(item.id)) : element('section', undefined, 'vote');
+    const body = seen ? resultDetails(item, pair, comparison, revealed.get(item.id), run.instructions) : element('section', undefined, 'vote');
     const actions = element('div', undefined, 'actions');
     if (seen) {
       const next = visible[position];
@@ -223,6 +241,13 @@ function initialize(cases, run) {
       actions.append(action('Same score', () => reveal(true), true), action('Different scores', () => reveal(false)));
     }
     body.append(actions);
+    if (!seen) {
+      const guide = element('details', undefined, 'lesson-details');
+      const rules = select('rubric').cloneNode(true);
+      rules.removeAttribute('id');
+      guide.append(element('summary', 'See what earns a point'), rules);
+      body.append(guide);
+    }
     panel.replaceChildren(kicker, titleRow, problem, answers, body);
     select('progress').textContent = revealed.size + ' / ' + cases.length + ' opened';
     for (const button of caseList.children) {

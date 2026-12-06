@@ -15,7 +15,7 @@
       <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">∴</span><span>Same Math</span></a>
       <nav aria-label="Main navigation">
         <a href="#case-tools">Cases</a>
-        <a href="#method">Method</a>
+        <a href="#method">How it works</a>
         <a href="#summary" id="summary-link" hidden>Results</a>
       </nav>
     </div>
@@ -26,7 +26,7 @@
       <p class="hero-topline">AI grading experiment</p>
       <div class="hero-copy">
         <h1 id="page-title">Same math.<br><em>Different grade?</em></h1>
-        <p class="hero-intro">Predict how an AI grader scores two equivalent answers. Then see how it applied the rubric.</p>
+        <p class="hero-intro">See what an AI notices when it grades an answer. Make a prediction, then check its reasons against the math.</p>
       </div>
       <div class="hero-stamp" aria-hidden="true"><span>ONE<br>RUBRIC</span><b>≠</b><span>ONE<br>OUTCOME?</span></div>
       <div class="hero-foot"><span>RECORDED MODEL RUN</span><span id="dataset-count">Loading cases…</span></div>
@@ -61,8 +61,14 @@
     </section>
 
     <section class="info-panel method" id="method" aria-labelledby="method-heading">
-      <h2 id="method-heading">How the experiment works</h2>
-      <p>Each pair shows the same algebra in two writing styles. The grader sees one answer at a time, along with the equation, answer key, and the same three-point rubric.</p>
+      <h2 id="method-heading">How the model grades</h2>
+      <p>A language model learns patterns during training by practicing how to predict the next piece of text. When we give the trained model an answer and some grading rules, it uses those patterns to generate its response one piece at a time.</p>
+      <ol>
+        <li><strong>Input.</strong> The model receives the problem, answer key, grading rules, and one student answer. It grades the two answers separately.</li>
+        <li><strong>Output.</strong> The model returns a score and a written explanation for each rule.</li>
+        <li><strong>Check.</strong> Compare each explanation with the work the student actually wrote. For example, if the model says the final value is missing, see whether you can find it in the answer.</li>
+      </ol>
+      <p>The explanations are the model’s account of its grading. Comparing them with the student’s work lets you check where that account holds up.</p>
       <details>
         <summary>Read the rubric and run details</summary>
         <ol id="rubric"></ol>
