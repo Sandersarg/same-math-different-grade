@@ -20,7 +20,7 @@ export async function renderGradeBench(container) {
   const header = el('header', 'gradebench__header');
   header.append(el('p', 'gradebench__eyebrow', `${data.benchmark} · Pensive · snapshot ${data.snapshotDate}`));
   header.append(el('h2', 'gradebench__title', 'Can models grade like instructors?'));
-  header.append(el('p', 'gradebench__intro', `${data.population}, measured by ${data.metric.toLowerCase()}. Scores are the mean of five runs; ranges show the worst and best run.`));
+  header.append(el('p', 'gradebench__intro', `${data.population}. An exact rubric match means the model chose every grading item the instructor chose. Each bar is a five-run mean and the range shows the worst and best runs.`));
   section.append(header);
 
   const figure = el('figure', 'gradebench__figure');

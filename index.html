@@ -6,32 +6,93 @@
   <meta name="theme-color" content="#f4f2ec">
   <title>Same Math, Different Grade</title>
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./activities.css">
+  <link rel="stylesheet" href="./gradebench.css">
   <script type="module" src="./app.mjs"></script>
+  <script type="module" src="./activities.mjs"></script>
 </head>
 <body>
-  <a class="skip-link" href="#case-panel">Skip to the comparison</a>
+  <a class="skip-link" href="#first-trial">Skip to the first experiment</a>
   <header class="site-header">
     <div class="shell header-content">
       <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">∴</span><span>Same Math</span></a>
       <nav aria-label="Main navigation">
-        <a href="#case-tools">Cases</a>
-        <a href="#method">How it works</a>
-        <a href="#summary" id="summary-link" hidden>Results</a>
+        <a href="#answer-lab">Lab</a>
+        <a href="#case-library">Cases</a>
+        <a href="#gradebench">Benchmarks</a>
       </nav>
     </div>
   </header>
 
   <main class="shell">
     <section class="hero" aria-labelledby="page-title">
-      <p class="hero-topline">AI grading experiment</p>
+      <p class="hero-topline">AI grading lab</p>
       <div class="hero-copy">
         <h1 id="page-title">Same math.<br><em>Different grade?</em></h1>
-        <p class="hero-intro">See what an AI notices when it grades an answer. Make a prediction, then check its reasons against the math.</p>
+        <p class="hero-intro">Predict a grade. Change one thing. Find out what the AI actually noticed.</p>
       </div>
       <div class="hero-stamp" aria-hidden="true"><span>ONE<br>RUBRIC</span><b>≠</b><span>ONE<br>OUTCOME?</span></div>
-      <div class="hero-foot"><span>RECORDED MODEL RUN</span><span id="dataset-count">Loading cases…</span></div>
     </section>
 
+    <section class="info-panel activity first-trial" id="first-trial" aria-labelledby="first-title" tabindex="-1">
+      <div class="activity-header">
+        <h2 id="first-title">Would these get the same score?</h2>
+        <span class="activity-badge">Start here</span>
+      </div>
+      <div id="first-content"><p role="status">Loading the first experiment…</p></div>
+    </section>
+
+    <section class="info-panel activity" id="answer-lab" aria-labelledby="live-title" tabindex="-1">
+      <div class="activity-header">
+        <h2 id="live-title">Change one thing</h2>
+        <span class="activity-badge">Live on your device</span>
+      </div>
+      <p>Change how an answer is written, or remove a step. Keep the question and grading rules fixed so you can see what changed the score.</p>
+      <form id="live-form" hidden>
+        <div class="activity-equation"><span id="live-case-title"></span><strong id="live-equation"></strong></div>
+        <div class="activity-answers">
+          <div class="activity-answer"><h3>Original answer</h3><p id="original-answer"></p></div>
+          <div class="activity-edit"><label for="edited-answer">Your edited answer</label><textarea id="edited-answer" rows="4" maxlength="800" required spellcheck="false"></textarea></div>
+        </div>
+        <div id="lab-presets" class="activity-actions"></div>
+        <div class="activity-actions">
+          <button type="submit" class="btn primary" id="live-submit">Compare live scores</button>
+          <button type="button" class="btn" id="live-cancel" hidden>Cancel grading</button>
+          <a href="#recorded-examples">Browse recorded results</a>
+        </div>
+        <p class="activity-note">The first live run downloads about 483 MB on WebGPU or 512 MB on CPU. Your answer is processed on your device. No account or API key is needed.</p>
+        <p id="live-status" role="status"></p>
+        <div id="live-result" hidden></div>
+        <details id="lab-reference" class="lesson-details" hidden><summary>Check the expected points</summary><div id="lab-reference-content"></div></details>
+      </form>
+    </section>
+
+    <section class="info-panel activity" id="case-library" aria-labelledby="library-title">
+      <div class="activity-header">
+        <h2 id="library-title">Explore the case library</h2>
+        <span class="activity-badge">1,000 controlled experiments</span>
+      </div>
+      <p>Browse cases by what changed. Open any case in the live lab and compare it with the expected points.</p>
+      <div id="library-controls" class="library-controls" hidden>
+        <label for="library-search">Search cases <input id="library-search" type="search" placeholder="Equation, title, or category"></label>
+        <label for="library-mode">Show <select id="library-mode"><option value="featured">12 featured cases</option><option value="all">All cases</option></select></label>
+        <label for="library-category">Change type <select id="library-category"><option value="">All types</option></select></label>
+      </div>
+      <p id="library-count" class="activity-note" role="status">Loading the case library…</p>
+      <div id="library-list" class="library-list"></div>
+      <div id="library-pages" class="activity-actions" hidden>
+        <button id="library-previous" type="button" class="btn">Previous page</button>
+        <button id="library-next" type="button" class="btn">Next page</button>
+      </div>
+    </section>
+
+    <section class="info-panel activity" id="gradebench" aria-label="Published GradeBench model comparison"></section>
+
+    <div class="recorded-heading" id="recorded-examples">
+      <h2>Explore recorded grades</h2>
+      <p id="dataset-count"></p>
+      <a href="#summary" id="summary-link" hidden>Recorded run summary</a>
+    </div>
     <noscript><p class="notice">Enable JavaScript to replay the experiment in your browser.</p></noscript>
     <p id="loading" class="notice" role="status">Loading the recorded run…</p>
 
