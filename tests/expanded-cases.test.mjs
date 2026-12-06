@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 const records = JSON.parse(await readFile(new URL('../public/data/expanded-cases.json', import.meta.url), 'utf8'));
-const categories = ['notation', 'layout', 'wording', 'control', 'control'];
+const categories = ['notation', 'layout', 'wording', 'number-slip', 'missing-step'];
 
 function parseEquation(text) {
   const match = text.match(/^([−-]?\d+)x ([+−-]) (\d+) = ([−-]?\d+)$/);
@@ -50,8 +50,8 @@ test('controls target the intended criteria and all 12 featured examples have di
   assert.ok(featured.some(({ expected }) => JSON.stringify(expected.a) === JSON.stringify(expected.b)));
   assert.ok(featured.some(({ expected }) => expected.a.answer !== expected.b.answer));
   for (const record of records) {
-    if (record.category !== 'control') continue;
-    if (record.id.endsWith('-number-slip')) assert.deepEqual(record.expected.b, { first: 1, isolation: 1, answer: 0 });
-    if (record.id.endsWith('-missing-step')) assert.deepEqual(record.expected.b, { first: 0, isolation: 0, answer: 1 });
+    if (record.category === 'number-slip') assert.deepEqual(record.expected.b, { first: 1, isolation: 1, answer: 0 });
+    if (record.category === 'missing-step') assert.deepEqual(record.expected.b, { first: 1, isolation: 0, answer: 1 });
+    if (record.category === 'layout') assert.equal(record.b.replace('\n', ' '), record.a);
   }
 });

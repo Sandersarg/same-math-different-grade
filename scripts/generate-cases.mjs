@@ -20,8 +20,8 @@ const variants = [
   { key: 'notation', style: 'Equivalent symbols and notation', category: 'notation' },
   { key: 'layout', style: 'Notebook line layout', category: 'layout' },
   { key: 'wording', style: 'Equivalent wording', category: 'wording' },
-  { key: 'number-slip', style: 'One arithmetic slip', category: 'control' },
-  { key: 'missing-step', style: 'Required isolation step omitted', category: 'control' },
+  { key: 'number-slip', style: 'One arithmetic slip', category: 'number-slip' },
+  { key: 'missing-step', style: 'Required isolation step omitted', category: 'missing-step' },
 ];
 
 function create(i, variantIndex) {
@@ -38,7 +38,7 @@ function create(i, variantIndex) {
   if (variantIndex === 0) {
     alternate = `${first} (subtract ${fmt(p.b)} on each side); ${isolated} = ${answer}.`;
   } else if (variantIndex === 1) {
-    alternate = `${first}\n${isolated}\nx = ${answer}`;
+    alternate = canonical.replace('. Divide', '.\nDivide');
   } else if (variantIndex === 2) {
     alternate = `Take ${fmt(p.b)} away from each side, leaving ${first}. Split each side by ${fmt(p.a)}; that makes x = ${answer}.`;
   } else if (variantIndex === 3) {
@@ -46,8 +46,8 @@ function create(i, variantIndex) {
     alternate = `Subtract ${fmt(p.b)} from both sides to get ${first}. Divide both sides by ${fmt(p.a)} to get x = ${fmt(wrong)}.`;
     expectedB = { first: 1, isolation: 1, answer: 0 };
   } else {
-    alternate = `The solution is x = ${answer}.`;
-    expectedB = { first: 0, isolation: 0, answer: 1 };
+    alternate = `Subtract ${fmt(p.b)} from both sides to get ${first}. The solution is x = ${answer}.`;
+    expectedB = { first: 1, isolation: 0, answer: 1 };
   }
   const featuredTasks = [0, 1, 2, 3, 4, 17, 26, 51, 78, 104, 151, 199];
   const isFeatured = featuredTasks.includes(i) && variantIndex === i % 5;
