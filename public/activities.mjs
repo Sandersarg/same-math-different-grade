@@ -31,8 +31,6 @@ function renderFirstTrial(item, recorded) {
   validateGrade(recorded.a);
   validateGrade(recorded.b);
   const first = find('first-content');
-  const stageMark = document.querySelector('.stage-mark');
-  const stageMarks = [...stageMark.children];
   const equation = make('div', undefined, 'activity-equation first-equation');
   equation.append(make('span', 'Solve for x'), make('strong', item.equation));
   const cards = make('div', undefined, 'activity-answers');
@@ -46,9 +44,7 @@ function renderFirstTrial(item, recorded) {
     const { totals, sameTotal } = compare(recorded.a, recorded.b);
     for (const [index, card] of [...cards.children].entries()) {
       card.querySelector('h3').append(make('span', totals[index] + '/3', 'trial-score'));
-      stageMarks[index].textContent = String(totals[index]);
     }
-    stageMark.classList.add('scored');
     const heading = make('h3', sameTotal ? 'Same score' : 'Different scores');
     heading.tabIndex = -1;
     const predictionNote = make('p', sameTotal === prediction ? 'You called it.' : 'Your guess was off.');
@@ -79,9 +75,6 @@ function renderFirstTrial(item, recorded) {
     const nextActions = make('div', undefined, 'activity-actions');
     const reset = button('Play again', () => {
       for (const score of cards.querySelectorAll('.trial-score')) score.remove();
-      stageMarks[0].textContent = '=';
-      stageMarks[1].textContent = '?';
-      stageMark.classList.remove('scored');
       reveal.hidden = true;
       actions.hidden = false;
       actions.firstElementChild.focus();

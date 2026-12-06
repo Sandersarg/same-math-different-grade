@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f2f4ed">
+  <meta name="theme-color" content="#f5f5f7">
   <title>Same Math, Different Grade</title>
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./activities.css">
@@ -31,7 +31,6 @@
       <div class="stage-title">
         <h1 id="page-title">Same math.<br><em>Different grade?</em></h1>
         <p>Two answers. One equation. You call it.</p>
-        <div class="stage-mark" aria-hidden="true"><span>=</span><span>?</span></div>
       </div>
       <section class="first-trial" id="first-trial" aria-labelledby="first-title" tabindex="-1">
         <h2 id="first-title">Will AI give them the same score?</h2>
@@ -100,7 +99,6 @@
       <p id="loading" class="notice" role="status">Loading the recorded run…</p>
 
       <div class="workbench" id="workbench" hidden>
-        <section id="case-panel" class="case-panel" aria-label="Compare student answers" tabindex="-1"></section>
         <aside class="case-sidebar" aria-labelledby="cases-heading">
           <div class="sidebar-head">
             <h2 id="cases-heading">Answer pairs</h2>
@@ -117,6 +115,7 @@
           <nav id="case-list" aria-label="Answer pairs"></nav>
           <p id="empty-cases" class="empty-cases" hidden>No cases match these filters. Try another search or category.</p>
         </aside>
+        <section id="case-panel" class="case-panel" aria-label="Compare student answers" tabindex="-1"></section>
       </div>
 
       <section id="summary" class="info-panel summary" aria-labelledby="summary-heading" hidden>
@@ -124,7 +123,7 @@
         <div id="summary-content"></div>
       </section>
 
-      <section class="info-panel method" id="method" tabindex="-1" aria-labelledby="method-heading">
+      <section class="method" id="method" tabindex="-1" aria-labelledby="method-heading">
         <details>
           <summary id="method-heading">How the model grades</summary>
           <p>During training, a language model learns patterns by predicting text. It uses those patterns and the grading instructions to produce an answer.</p>
