@@ -12,7 +12,13 @@ npm start
 
 Open [the local demo](http://127.0.0.1:4173). The `public/` directory is also a complete static site.
 
-Make a prediction on any pair, then compare the evidence behind each point. Search for an equation or filter by writing style in the case browser. The run summary breaks down score gaps by category and links to the affected cases.
+- **First experiment.** Predict whether two answers earn the same total, then select the part of the student's work that you can use to check the model's claim.
+- **Change one thing.** Edit the answer and compare the two scores using the same equation, answer key, and rubric. The browser model decides whether to award each point. The recorded examples include model-written explanations. The live model runs on your device with no account or API key. The first run downloads public model assets.
+- **Case library.** Browse 1,000 controlled variations across 200 equations. Twelve featured cases cover the five change types. The library stores expected points derived from the rubric. Run live grading to see what the browser model actually awards.
+- **Model comparison.** See the four published GradeBench scores and five-run ranges. The chart measures instructor agreement on 464 handwritten university STEM responses.
+- **Recorded examples.** Replay all 96 archived Qwen scores. The recorded run summary breaks down score gaps by writing style.
+
+The [learner and teacher review guide](docs/learning-review.md) includes the three-session script and the 12-case teacher review. The case library can be regenerated with `node scripts/generate-cases.mjs`.
 
 ## Experiment
 

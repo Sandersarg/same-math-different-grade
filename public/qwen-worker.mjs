@@ -81,7 +81,7 @@ async function loadModel(device, dtype, requestId) {
     dtype,
     device,
     progress_callback: (event) => {
-      if (event.status === 'progress' && event.total) {
+      if (event.status === 'progress' && event.total && event.file?.endsWith('.onnx')) {
         const percent = Math.floor((event.loaded / event.total) * 100);
         if (percent !== lastPercent) {
           lastPercent = percent;

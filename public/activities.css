@@ -1,0 +1,58 @@
+.hero { min-height: 0; margin-bottom: 16px; }
+.hero-copy { padding-bottom: 10px; }
+.activity { scroll-margin-top: 16px; }
+.activity-header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.activity-header h2, .recorded-heading h2 { font-size: clamp(1.45rem, 3vw, 2rem); }
+.activity-badge { flex: 0 0 auto; padding: 4px 8px; color: var(--forest); background: var(--mint-wash); font: 700 .75rem var(--mono); }
+.activity-equation { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: baseline; gap: 7px 14px; padding: 10px 0; margin: 12px 0 9px; border-block: 1px solid var(--line); }
+.activity-equation strong { font: 700 1.15rem var(--mono); overflow-wrap: anywhere; }
+.activity-answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.activity-answer, .activity-edit { min-width: 0; background: #f9f8f2; border-top: 2px solid #9fa99c; padding: 12px; }
+.activity-answer h3, .activity-edit label { display: block; margin: 0 0 7px; color: var(--forest); font-size: .86rem; font-weight: 750; }
+.activity-answer p { margin: 0; font: 1rem/1.5 Georgia, serif; white-space: pre-wrap; overflow-wrap: anywhere; }
+.activity-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 12px; }
+.activity-actions a, .first-reveal a { color: var(--forest); font-weight: 700; }
+.first-reveal { margin-top: 16px; border-top: 1px solid var(--line); }
+.first-reveal h3, #live-result h3 { margin: 13px 0 4px; font: 600 clamp(1.2rem, 3vw, 1.55rem)/1.2 Georgia, serif; }
+.first-reveal h4 { margin: 13px 0 5px; }
+.first-reveal p { margin-block: 7px; }
+.first-reveal blockquote { margin: 0; padding: 10px 12px; border-left: 3px solid var(--clay); background: var(--clay-wash); line-height: 1.55; }
+.first-reveal .btn[aria-pressed="true"] { background: var(--mint-wash); border-color: var(--forest); }
+.evidence-feedback { min-height: 1.55em; }
+#edited-answer { display: block; width: 100%; resize: vertical; font: inherit; }
+#edited-answer, .library-controls input, .library-controls select { min-height: 44px; padding: 8px; color: var(--ink); background: white; border: 1px solid var(--line); }
+.activity .activity-note { font-size: .86rem; }
+#live-status:empty { display: none; }
+#live-result { scroll-margin-top: 16px; }
+.activity .quote-check { margin-top: 6px; font-size: .86rem; }
+.reference-mismatch { color: var(--clay); }
+.library-controls { display: grid; grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 760px; }
+.library-controls label { display: grid; gap: 4px; font-size: .9rem; font-weight: 650; }
+.library-controls input, .library-controls select { width: 100%; font: inherit; }
+.library-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.library-case { display: grid; gap: 3px; min-width: 0; min-height: 76px; padding: 9px 11px; border: 1px solid var(--line); text-align: left; background: #f9f8f2; color: var(--ink); }
+.library-case:hover { background: var(--mint-wash); }
+.library-case span { font-weight: 700; }
+.library-case strong { font: 700 .9rem var(--mono); overflow-wrap: anywhere; }
+.library-case small { color: var(--muted); font-size: .8rem; }
+.recorded-heading { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: baseline; margin: 24px 0 12px; }
+.recorded-heading h2, .recorded-heading p { margin: 0; }
+.recorded-heading h2 { font-family: Georgia, serif; }
+.recorded-heading p { font-size: .9rem; color: var(--muted); }
+.recorded-heading a { color: var(--forest); font-weight: 700; }
+
+@media (max-width: 650px) {
+  .activity-header { flex-wrap: wrap; }
+  .activity-badge { font-size: .68rem; }
+  .library-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 420px) {
+  .header-content, .header-content nav { gap: 8px; }
+  .first-trial .activity-answer { padding: 9px; }
+  .first-trial .activity-answer p { font-size: .94rem; }
+  #answer-lab .activity-answers { grid-template-columns: minmax(0, 1fr); }
+  .library-list, .library-controls { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 360px) {
+  .hero h1 { font-size: clamp(2rem, 11vw, 2.45rem); }
+}

@@ -21,6 +21,7 @@ export async function gradePairLocally({ equation, solution, a, b }, { onProgres
     };
     const handleAbort = () => {
       cleanup();
+      if (pending.size === 0 && worker === activeWorker) stopWorker();
       reject(abortError());
     };
     pending.set(id, { onProgress, resolve, reject, cleanup });
@@ -32,8 +33,9 @@ export async function gradePairLocally({ equation, solution, a, b }, { onProgres
 
 function getWorker() {
   if (worker) return worker;
-  worker = new Worker(new URL('./qwen-worker.mjs', import.meta.url), { type: 'module' });
-  worker.onmessage = ({ data }) => {
+  const activeWorker = new Worker(new URL('./qwen-worker.mjs', import.meta.url), { type: 'module' });
+  worker = activeWorker;
+  activeWorker.onmessage = ({ data }) => {
     const task = pending.get(data.id);
     if (!task) return;
     if (data.type === 'progress') task.onProgress?.(data.message);
@@ -43,16 +45,21 @@ function getWorker() {
       else task.reject(new Error(data.message));
     }
   };
-  worker.onerror = () => {
-    const failedWorker = worker;
-    worker = undefined;
-    failedWorker?.terminate();
+  activeWorker.onerror = () => {
+    if (worker !== activeWorker) return;
+    stopWorker();
     for (const task of pending.values()) {
       task.cleanup();
       task.reject(new Error('The local model worker stopped unexpectedly.'));
     }
   };
-  return worker;
+  return activeWorker;
+}
+
+function stopWorker() {
+  const activeWorker = worker;
+  worker = undefined;
+  activeWorker?.terminate();
 }
 
 function abortError() {

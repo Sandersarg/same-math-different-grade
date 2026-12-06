@@ -23,3 +23,22 @@ test('rejects malformed pair input before starting a browser worker', async () =
     /must be text/,
   );
 });
+
+test('cancelling the only active request stops its worker', async (t) => {
+  const stop = t.mock.fn();
+  const originalWorker = globalThis.Worker;
+  globalThis.Worker = class {
+    postMessage() {}
+    terminate() { stop(); }
+  };
+  t.after(() => { globalThis.Worker = originalWorker; });
+
+  const controller = new AbortController();
+  const pending = gradePairLocally(
+    { equation: 'x = 1', solution: 'x = 1', a: 'x = 1', b: 'x=1' },
+    { signal: controller.signal },
+  );
+  controller.abort();
+  await assert.rejects(pending, { name: 'AbortError' });
+  assert.equal(stop.mock.callCount(), 1);
+});
