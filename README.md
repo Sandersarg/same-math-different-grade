@@ -1,6 +1,6 @@
 # Same Math, Different Grade
 
-Two fictional students show the same algebra in different ways. Predict whether an AI grader will give them the same score, then compare the scores and the model's reasons for each point.
+Learn how an AI grader uses instructions and evidence. Algebra gives you an answer you can check yourself. Predict a score difference, then inspect the grading rules, the model's stated reasons, and the original instructions.
 
 ## Try it locally
 
