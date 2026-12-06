@@ -2,25 +2,25 @@
   --gb-paper: #f4f2ec;
   --gb-surface: #fffefa;
   --gb-ink: #1d2722;
-  --gb-muted: #68716b;
+  --gb-muted: #535f57;
   --gb-line: #d9ddd5;
   --gb-forest: #204a3d;
   --gb-mint: #d7edbd;
-  max-width: 880px;
+  max-width: 900px;
   padding: clamp(18px, 4vw, 36px);
   color: var(--gb-ink);
   background: var(--gb-surface);
   border: 1px solid var(--gb-line);
+  border-radius: 16px;
   font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
 }
 .gradebench *, .gradebench *::before, .gradebench *::after { box-sizing: border-box; }
 .gradebench a { color: var(--gb-forest); text-underline-offset: 3px; }
 .gradebench a:focus-visible { outline: 3px solid #ba653f; outline-offset: 3px; }
 .gradebench__header { max-width: 64ch; }
-.gradebench__eyebrow { margin: 0 0 8px; color: var(--gb-forest); font: 700 .68rem/1.4 "SFMono-Regular", Consolas, monospace; letter-spacing: .1em; text-transform: uppercase; }
 .gradebench__title { margin: 0; font: 600 clamp(1.7rem, 5vw, 2.6rem)/1.08 Georgia, "Times New Roman", serif; letter-spacing: -.035em; }
 .gradebench__intro { margin: 12px 0 0; color: var(--gb-muted); line-height: 1.55; }
-.gradebench__figure { margin: 26px 0 0; padding: 18px 16px 14px; background: var(--gb-paper); }
+.gradebench__figure { margin: 26px 0 0; padding: 18px 16px 14px; background: var(--gb-paper); border-radius: 10px; }
 .gradebench__caption { margin-bottom: 20px; font: 600 1.05rem Georgia, "Times New Roman", serif; }
 .gradebench__axis { position: relative; height: 25px; margin: 0 4px 8px; border-bottom: 1px solid var(--gb-line); color: var(--gb-muted); font: .67rem "SFMono-Regular", Consolas, monospace; }
 .gradebench__axis span { position: absolute; bottom: 5px; transform: translateX(-50%); }
@@ -34,7 +34,7 @@
 .gradebench__fill { position: absolute; inset: 0 auto 0 0; background: var(--gb-forest); }
 .gradebench__range { position: absolute; z-index: 1; top: 50%; height: 5px; min-width: 3px; transform: translateY(-50%); background: var(--gb-mint); border: 1px solid var(--gb-forest); }
 .gradebench__range-label { margin: 5px 0 0; color: var(--gb-muted); font: .72rem "SFMono-Regular", Consolas, monospace; font-variant-numeric: tabular-nums; }
-.gradebench__example { margin-top: 20px; padding: 16px; border-left: 3px solid var(--gb-forest); background: #eef5e7; }
+.gradebench__example { margin-top: 20px; padding: 16px; border-radius: 8px; background: #eef5e7; }
 .gradebench__example-title { margin: 0; font: 600 1.18rem Georgia, "Times New Roman", serif; }
 .gradebench__example-copy { margin: 8px 0 10px; max-width: 76ch; font-size: .9rem; line-height: 1.55; }
 .gradebench__source { font-size: .84rem; font-weight: 700; }
