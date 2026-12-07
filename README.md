@@ -2,7 +2,7 @@
 
 Qwen gave two correct solutions to the same equation **3/3** and **0/3**. It claimed the second answer never gave the value of `x`, even though the answer ends with `x = 5`.
 
-**[Play the 30-second experiment](https://sandersarg.github.io/same-math-different-grade/)**. Guess the score, reveal Qwen’s reason, then click the evidence in the answer. The replay works in your browser without an account or a model download.
+**[Play the experiment](https://sandersarg.github.io/same-math-different-grade/)**. Guess the score, reveal Qwen’s reason, then click the evidence in the answer. The replay works in your browser without an account or a model download.
 
 ![The recorded grading result. Answer A earned 3/3. Answer B earned 0/3 and contains the highlighted evidence x = 5.](docs/first-experiment.png)
 
