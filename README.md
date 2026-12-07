@@ -24,10 +24,9 @@ Requires Node.js 22 or newer and no package install.
 
 ```sh
 npm start
-npm test
 ```
 
-Open [the local demo](http://127.0.0.1:4173/). `public/` is the complete static site. Generate the expanded library with `node scripts/generate-cases.mjs`.
+Open [the local demo](http://127.0.0.1:4173/). Run `npm test` in another terminal. `public/` is the complete static site. Generate the expanded library with `node scripts/generate-cases.mjs`.
 
 ## Reproduce the recording
 
@@ -46,3 +45,12 @@ GRADER_ENGINE='llama.cpp b13034 (04a0341f2)' npm run grade -- rerun.json
 ```
 
 The recorder validates all 96 grades and writes `public/data/rerun.json`. To replay the new grades in a local checkout, copy the file over `public/data/recorded-run.json`. Results can vary by inference backend even when sampling settings match.
+
+## Publish a site update
+
+GitHub Pages serves the root of `gh-pages`. After committing changes in `public/`, push that directory to the deployment branch. Replace `same-math` with your Git remote name if needed.
+
+```sh
+site_commit=$(git subtree split --prefix=public HEAD)
+git push same-math "${site_commit}:refs/heads/gh-pages"
+```
