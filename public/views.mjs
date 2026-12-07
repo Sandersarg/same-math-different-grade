@@ -12,6 +12,7 @@ function showView(shouldFocus = false) {
   const active = target.closest('[data-view]') || views[0];
   const initialTarget = active.querySelector('[tabindex="-1"]') || defaultTarget;
   for (const view of views) view.hidden = view !== active;
+  document.body.dataset.activeView = active.dataset.view;
   window.dispatchEvent(new CustomEvent('activity-view-change', { detail: active.dataset.view }));
 
   const name = ['recorded', 'library'].includes(active.dataset.view) ? 'cases' : active.dataset.view;
