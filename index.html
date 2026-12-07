@@ -12,7 +12,7 @@
   <script type="module" src="./app.mjs"></script>
   <script type="module" src="./activities.mjs"></script>
 </head>
-<body>
+<body data-active-view="play">
   <a class="skip-link" id="skip-to-view" href="#first-trial">Skip to the activity</a>
   <header class="site-header">
     <div class="shell header-content">
@@ -29,17 +29,14 @@
   <main class="shell">
     <div class="play-stage" data-view="play">
       <div class="stage-title">
-        <div class="stage-copy">
-          <h1 id="page-title">Same math.<br><em>Different grade?</em></h1>
-          <p>Two answers. One equation. You call it.</p>
-        </div>
-        <div class="stage-visual" aria-hidden="true">
-          <img class="stage-art" src="./images/grading-scanner.jpg" width="900" height="600" alt="" fetchpriority="high">
-          <span class="stage-scan"></span>
-        </div>
+        <h1 id="page-title">Same math.<br><em>Different grade?</em></h1>
+        <p>Compare two answers and see what the grader picks up.</p>
       </div>
       <section class="first-trial" id="first-trial" aria-labelledby="first-title" tabindex="-1">
-        <h2 id="first-title">Will AI give them the same score?</h2>
+        <header class="first-trial-header">
+          <p>Recorded Qwen trial</p>
+          <h2 id="first-title">Will AI give them the same score?</h2>
+        </header>
         <div id="first-content"><p role="status">Loading the challenge…</p></div>
         <noscript><p>Enable JavaScript to play the challenge.</p></noscript>
       </section>
