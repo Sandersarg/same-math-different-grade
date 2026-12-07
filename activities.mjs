@@ -1,4 +1,4 @@
-import { compare, rubric, validateGrade } from './lab.mjs';
+import { compare, rubric, summarize, validateGrade, validateRun } from './lab.mjs';
 
 const find = (id) => document.getElementById(id);
 const make = (tag, text, className) => {
@@ -337,11 +337,34 @@ function renderLibrary(cases) {
   render();
 }
 
+function renderPlayResults(cases, results) {
+  const metrics = find('play-metrics');
+  const { pairs, scoreGaps } = summarize(results);
+  for (const [label, value] of [
+    ['Answer pairs', pairs],
+    ['Change types', new Set(cases.map(({ category }) => category)).size],
+    ['Score gaps', scoreGaps],
+  ]) {
+    const metric = make('div');
+    metric.append(make('dt', label), make('dd', String(value)));
+    metrics.append(metric);
+  }
+  const grid = find('play-distribution').querySelector('.play-dot-grid');
+  const matches = pairs - scoreGaps;
+  for (let index = 0; index < pairs; index++) {
+    grid.append(make('span', undefined, index < matches ? 'play-dot' : 'play-dot is-gap'));
+  }
+  find('play-distribution-key').textContent = matches + ' same score · ' + scoreGaps + ' different scores';
+  find('play-results').hidden = false;
+}
+
 Promise.all([load('cases.json'), load('recorded-run.json')]).then(([cases, run]) => {
+  validateRun(cases, run);
   const item = cases.find(({ id }) => id === 'two-step');
   const recorded = run.results.find(({ id }) => id === item.id);
   renderFirstTrial(item, recorded);
   if (!current) selectCase(item, true);
+  renderPlayResults(cases, run.results);
 }).catch(() => {
   find('first-content').textContent = 'The first experiment could not load. Refresh the page to try again.';
   liveStatus.textContent = 'The lab could not load the starter example.';
