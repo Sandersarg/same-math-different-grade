@@ -28,17 +28,39 @@
 
   <main class="shell">
     <div class="play-stage" data-view="play">
-      <div class="stage-title">
-        <h1 id="page-title">Same math.<br><em>Different grade?</em></h1>
-        <p>Compare two answers and see what the grader picks up.</p>
+      <div class="play-hero">
+        <div class="shell play-hero-content">
+          <div class="stage-title">
+            <h1 id="page-title">Same math. <em>Different grade?</em></h1>
+            <p>Two answers to the same equation. Predict what Qwen will score.</p>
+            <div class="stage-actions">
+              <a href="#first-title" class="stage-action stage-action-primary">Make a prediction</a>
+              <a href="#answer-lab" class="stage-action">Open the lab <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <section class="first-trial" id="first-trial" aria-labelledby="first-title" tabindex="-1">
+            <header class="first-trial-header">
+              <p>Recorded Qwen trial</p>
+              <h2 id="first-title">Will AI give them the same score?</h2>
+            </header>
+            <div id="first-content"><p role="status">Loading the challenge…</p></div>
+            <noscript><p>Enable JavaScript to play the challenge.</p></noscript>
+          </section>
+        </div>
       </div>
-      <section class="first-trial" id="first-trial" aria-labelledby="first-title" tabindex="-1">
-        <header class="first-trial-header">
-          <p>Recorded Qwen trial</p>
-          <h2 id="first-title">Will AI give them the same score?</h2>
-        </header>
-        <div id="first-content"><p role="status">Loading the challenge…</p></div>
-        <noscript><p>Enable JavaScript to play the challenge.</p></noscript>
+      <section class="play-results" id="play-results" aria-labelledby="play-results-title" hidden>
+        <div class="shell play-results-content">
+          <div>
+            <h2 id="play-results-title">One example.<br><em>A whole set to explore.</em></h2>
+            <dl class="play-metrics" id="play-metrics"></dl>
+            <a class="stage-action stage-action-primary" href="#recorded-examples">Browse recorded results <span aria-hidden="true">↗</span></a>
+          </div>
+          <figure class="play-distribution" id="play-distribution">
+            <figcaption>Recorded scores</figcaption>
+            <div class="play-dot-grid" aria-hidden="true"></div>
+            <p id="play-distribution-key"></p>
+          </figure>
+        </div>
       </section>
     </div>
 
