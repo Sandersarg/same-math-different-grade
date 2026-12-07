@@ -27,10 +27,25 @@ function answerCard(title, answer) {
   return card;
 }
 
+function showTrialScore(card, grade, total) {
+  const scoring = make('span', undefined, 'trial-scoring');
+  const score = make('span', total + '/3', 'trial-score');
+  const points = make('span', undefined, 'trial-points');
+  points.setAttribute('role', 'img');
+  points.setAttribute('aria-label', rubric.map(({ id, label }) => label + ' ' + grade[id].score + '/1').join(', '));
+  for (const { id } of rubric) {
+    const earned = grade[id].score === 1;
+    points.append(make('span', earned ? '✓' : '–', earned ? 'trial-point is-earned' : 'trial-point'));
+  }
+  scoring.append(score, points);
+  card.querySelector('h3').append(scoring);
+}
+
 function renderFirstTrial(item, recorded) {
   validateGrade(recorded.a);
   validateGrade(recorded.b);
   const first = find('first-content');
+  const stage = first.closest('.play-stage');
   const equation = make('div', undefined, 'activity-equation first-equation');
   equation.append(make('span', 'Solve for x'), make('strong', item.equation));
   const cards = make('div', undefined, 'activity-answers');
@@ -42,12 +57,18 @@ function renderFirstTrial(item, recorded) {
 
   function show(prediction) {
     const { totals, sameTotal } = compare(recorded.a, recorded.b);
-    for (const [index, card] of [...cards.children].entries()) {
-      card.querySelector('h3').append(make('span', totals[index] + '/3', 'trial-score'));
-    }
+    showTrialScore(cards.firstElementChild, recorded.a, totals[0]);
+    showTrialScore(cards.lastElementChild, recorded.b, totals[1]);
+    stage.classList.add('has-result');
     const heading = make('h3', sameTotal ? 'Same score' : 'Different scores');
     heading.tabIndex = -1;
     const predictionNote = make('p', sameTotal === prediction ? 'You called it.' : 'Your guess was off.');
+    const verdict = make('div', undefined, sameTotal ? 'trial-verdict' : 'trial-verdict is-gap');
+    const symbol = make('span', sameTotal ? '=' : '≠', 'verdict-symbol');
+    symbol.setAttribute('aria-hidden', 'true');
+    const verdictText = make('div');
+    verdictText.append(heading, predictionNote);
+    verdict.append(symbol, verdictText);
     const reason = recorded.b.answer.reason;
     const explanation = make('blockquote');
     explanation.append(make('strong', 'Qwen on B. '), reason.split(/(?<=[.!?])\s+/)[0]);
@@ -55,6 +76,7 @@ function renderFirstTrial(item, recorded) {
     feedback.id = 'evidence-feedback';
     feedback.setAttribute('role', 'status');
     const choices = make('div', undefined, 'activity-actions');
+    const evidenceAnswer = cards.lastElementChild.querySelector('p');
     const finalAnswerFeedback = recorded.b.answer.score === 0
       ? 'Exactly. B gives the final answer. Qwen missed it.'
       : 'Exactly. B gives the final answer and earned the point.';
@@ -66,6 +88,8 @@ function renderFirstTrial(item, recorded) {
     for (const [fragment, message] of fragments.filter(([text]) => item.b.includes(text))) {
       choices.append(button(fragment, () => {
         for (const choice of choices.children) choice.setAttribute('aria-pressed', String(choice.textContent === fragment));
+        const start = item.b.indexOf(fragment);
+        evidenceAnswer.replaceChildren(item.b.slice(0, start), make('mark', fragment), item.b.slice(start + fragment.length));
         feedback.textContent = message;
       }));
       choices.lastElementChild.setAttribute('aria-pressed', 'false');
@@ -74,14 +98,16 @@ function renderFirstTrial(item, recorded) {
     next.href = '#answer-lab';
     const nextActions = make('div', undefined, 'activity-actions');
     const reset = button('Play again', () => {
-      for (const score of cards.querySelectorAll('.trial-score')) score.remove();
+      for (const score of cards.querySelectorAll('.trial-scoring')) score.remove();
+      evidenceAnswer.textContent = item.b;
+      stage.classList.remove('has-result');
       reveal.hidden = true;
       actions.hidden = false;
       actions.firstElementChild.focus();
     }, 'btn quiet');
     nextActions.append(next, reset);
     reveal.replaceChildren(
-      heading, predictionNote, explanation,
+      verdict, explanation,
       make('h4', 'Find the final answer in B.'),
       choices, feedback, nextActions,
     );
@@ -182,7 +208,7 @@ function renderLiveResult(a, b, label) {
     if (difference) criterionTitle.append(make('span', 'Point changed', 'criterion-note'));
     const grades = make('div', undefined, 'grades');
     for (const [side, entry] of [['Original', a[id]], ['Edited', b[id]]]) {
-      const evidence = make('div', undefined, 'grade-evidence');
+      const evidence = make('div', undefined, entry.score === 0 ? 'grade-evidence is-lost' : 'grade-evidence');
       evidence.append(make('strong', side + ' · ' + entry.score + '/1'));
       if (typeof entry.evidence === 'string' && entry.evidence.trim()) {
         const originalText = side === 'Original' ? current.a : editor.value.trim();

@@ -41,6 +41,12 @@
 .gradebench__attribution, .gradebench__source-note { margin: 9px 0 0; color: var(--gb-muted); font-size: .75rem; line-height: 1.45; }
 .gradebench__source-note { margin-top: 14px; }
 .gradebench__sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) {
+  .gradebench__fill { transform-origin: left center; animation: chart-fill 240ms var(--ease-out, ease-out) both; }
+  .gradebench__range { animation: chart-range 180ms 120ms var(--ease-out, ease-out) both; }
+}
+@keyframes chart-fill { from { transform: scaleX(.1); } }
+@keyframes chart-range { from { opacity: 0; } }
 @media (max-width: 420px) {
   .gradebench { padding: 15px; }
   .gradebench__figure { padding: 15px 11px 12px; }
